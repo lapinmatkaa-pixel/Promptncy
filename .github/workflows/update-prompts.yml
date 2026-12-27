@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       source_url:
-        description: "Kaynak JSON adresi (boşsa PROMPTS_SOURCE_URL değişkeni kullanılır)"
+        description: "Kaynak CSV/JSON adresi (boşsa prompts.chat/prompts.csv, sonra GitHub raw CSV denenir)"
         required: false
         default: ""
 
@@ -30,50 +30,125 @@ jobs:
           SOURCE_URL: ${{ inputs.source_url || vars.PROMPTS_SOURCE_URL }}
         run: |
           python3 - <<'PY'
+          import csv
+          import io
           import json
           import os
           import sys
           import urllib.request
+          from urllib.parse import urlparse
 
-          url = (os.environ.get("SOURCE_URL") or "").strip()
-          if not url:
-              print("Kaynak adresi tanımlı değil. PROMPTS_SOURCE_URL değişkenini veya source_url girdisini ayarla.")
-              sys.exit(0)
+          try:
+              csv.field_size_limit(sys.maxsize)
+          except OverflowError:
+              csv.field_size_limit(10 ** 9)
 
-          req = urllib.request.Request(url, headers={"User-Agent": "Promptncy-updater"})
-          with urllib.request.urlopen(req, timeout=60) as res:
-              data = json.loads(res.read().decode("utf-8"))
+          DEFAULT_URLS = [
+              "https://prompts.chat/prompts.csv",
+              "https://raw.githubusercontent.com/f/awesome-chatgpt-prompts/main/prompts.csv",
+          ]
 
-          if isinstance(data, dict):
-              for key in ("prompts", "items", "data"):
-                  if isinstance(data.get(key), list):
-                      data = data[key]
-                      break
+          def to_bool(value):
+              if isinstance(value, bool):
+                  return value
+              return str(value or "").strip().lower() in ("true", "1", "yes", "evet")
 
-          if not isinstance(data, list):
-              print("Kaynak veri bir dizi değil.")
-              sys.exit(1)
-
-          cleaned = []
-          for item in data:
-              if not isinstance(item, dict):
-                  continue
-              act = item.get("act")
-              prompt = item.get("prompt")
+          def normalize_item(act, prompt, for_devs, ptype, contributor):
               if not isinstance(act, str) or not isinstance(prompt, str):
-                  continue
+                  return None
               act = act.strip()
-              if not act or not prompt:
-                  continue
-              cleaned.append({
+              if not act or not prompt.strip():
+                  return None
+              return {
                   "act": act,
                   "prompt": prompt,
-                  "forDevs": item.get("forDevs") is True or str(item.get("forDevs")).lower() == "true",
-                  "type": str(item.get("type") or "").strip().upper(),
-                  "contributor": item.get("contributor").strip() if isinstance(item.get("contributor"), str) else "",
-              })
+                  "forDevs": to_bool(for_devs),
+                  "type": str(ptype or "").strip().upper(),
+                  "contributor": contributor.strip() if isinstance(contributor, str) else "",
+              }
+
+          def parse_csv(text):
+              # BOM ve baştaki boş satırları temizle.
+              text = text.lstrip("\ufeff").lstrip()
+              reader = csv.DictReader(io.StringIO(text))
+              out = []
+              for raw in reader:
+                  row = {(k or "").strip().lower(): v for k, v in raw.items()}
+                  item = normalize_item(
+                      row.get("act") or row.get("title"),
+                      row.get("prompt") or row.get("content"),
+                      row.get("for_devs", row.get("fordevs")),
+                      row.get("type"),
+                      row.get("contributor"),
+                  )
+                  if item:
+                      out.append(item)
+              return out
+
+          def parse_json(data):
+              if isinstance(data, dict):
+                  for key in ("prompts", "items", "data"):
+                      if isinstance(data.get(key), list):
+                          data = data[key]
+                          break
+              if not isinstance(data, list):
+                  return []
+              out = []
+              for item in data:
+                  if not isinstance(item, dict):
+                      continue
+                  contributor = item.get("contributor")
+                  if not isinstance(contributor, str) or not contributor.strip():
+                      author = item.get("author")
+                      if isinstance(author, dict):
+                          contributor = author.get("identifier") or author.get("username") or author.get("name") or ""
+                      elif isinstance(author, str):
+                          contributor = author
+                      else:
+                          contributor = ""
+                  normalized = normalize_item(
+                      item.get("act") or item.get("title") or item.get("name"),
+                      item.get("prompt") or item.get("content") or item.get("contentPreview") or item.get("description"),
+                      item.get("forDevs", item.get("for_devs")),
+                      item.get("type"),
+                      contributor,
+                  )
+                  if normalized:
+                      out.append(normalized)
+              return out
+
+          def parse_payload(raw, url):
+              text = raw.decode("utf-8-sig")
+              stripped = text.lstrip()
+              is_csv = urlparse(url).path.lower().endswith(".csv") or (stripped[:1] not in ("[", "{"))
+              if is_csv:
+                  return parse_csv(text)
+              return parse_json(json.loads(text))
+
+          configured = (os.environ.get("SOURCE_URL") or "").strip()
+          urls = [configured] if configured else DEFAULT_URLS
+
+          cleaned = []
+          errors = []
+          for url in urls:
+              try:
+                  req = urllib.request.Request(url, headers={"User-Agent": "Promptncy-updater"})
+                  with urllib.request.urlopen(req, timeout=90) as res:
+                      raw = res.read()
+                  cleaned = parse_payload(raw, url)
+              except Exception as exc:
+                  errors.append(f"{url}: {exc}")
+                  print(f"Kaynak okunamadı: {url} ({exc})")
+                  continue
+              if cleaned:
+                  print(f"Kaynak: {url}")
+                  break
+              errors.append(f"{url}: geçerli prompt yok")
+              print(f"Kaynakta geçerli prompt yok: {url}")
 
           if not cleaned:
+              if errors:
+                  print("Hiçbir kaynaktan veri alınamadı: " + "; ".join(errors))
               print("Kaynakta geçerli prompt yok; dosya değiştirilmedi.")
               sys.exit(1)
 
