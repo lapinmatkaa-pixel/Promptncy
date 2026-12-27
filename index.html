@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Görüntüleyici</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --panel: #ffffff;
+      --panel-2: #f9fafb;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --code-bg: #f3f4f6;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      --ok: #15803d;
+      --bad: #b91c1c;
+    }
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --panel: #111827;
+      --panel-2: #0f172a;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --accent: #818cf8;
+      --accent-soft: #1e1b4b;
+      --code-bg: #0b1220;
+      --shadow: none;
+      --ok: #4ade80;
+      --bad: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; min-width: 0; }
+    .brand h1 { font-size: 18px; margin: 0; letter-spacing: -0.01em; }
+    .stats { color: var(--muted); font-size: 13px; }
+
+    button, select, input {
+      font: inherit;
+      color: var(--text);
+    }
+
+    .btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.primary:hover { opacity: 0.92; color: #fff; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 20px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    #search {
+      flex: 1 1 260px;
+      min-width: 200px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+    .controls select {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel);
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px 48px;
+      width: 100%;
+    }
+
+    .status { color: var(--muted); font-size: 14px; padding: 6px 0 12px; }
+    .status.error { color: var(--bad); }
+    .status:empty { display: none; }
+
+    .fallback {
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 8px 0 18px;
+    }
+    .fallback h2 { font-size: 15px; margin: 0 0 6px; }
+    .fallback p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+    .fallback code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 13px;
+    }
+    .fallback input[type="file"] { max-width: 100%; }
+
+    .list { display: flex; flex-direction: column; gap: 12px; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .act {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+      word-break: break-word;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+      background: var(--panel-2);
+    }
+    .badge.type-TEXT { background: #dbeafe; color: #1d4ed8; }
+    .badge.type-STRUCTURED { background: #ede9fe; color: #6d28d9; }
+    .badge.type-IMAGE { background: #dcfce7; color: #15803d; }
+    .badge.dev { background: #fef3c7; color: #b45309; }
+    [data-theme="dark"] .badge.type-TEXT { background: #172554; color: #93c5fd; }
+    [data-theme="dark"] .badge.type-STRUCTURED { background: #2e1065; color: #c4b5fd; }
+    [data-theme="dark"] .badge.type-IMAGE { background: #052e16; color: #86efac; }
+    [data-theme="dark"] .badge.dev { background: #451a03; color: #fcd34d; }
+
+    .contributor::before { content: "@"; }
+    .len { margin-left: auto; }
+
+    .prompt {
+      margin: 0;
+      padding: 10px 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 260px;
+      overflow: auto;
+    }
+    .prompt.expanded { max-height: none; }
+
+    .card-actions { margin-top: 8px; display: flex; gap: 8px; }
+    .toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    #loadMore { margin: 18px auto 0; display: block; }
+    #loadMore[hidden] { display: none; }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 10px 14px; }
+      .controls { padding: 12px 14px; }
+      main { padding: 0 14px 32px; }
+      .card { padding: 12px; }
+      .len { margin-left: 0; }
+      .brand h1 { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Prompt Görüntüleyici</h1>
+      <span id="stats" class="stats"></span>
+    </div>
+    <button id="themeToggle" class="btn" type="button" aria-label="Temayı değiştir">🌙 Koyu tema</button>
+  </header>
+
+  <section class="controls" aria-label="Filtreler">
+    <input id="search" type="search" placeholder="Başlık, prompt veya katkıcı ara…" aria-label="Ara" autocomplete="off">
+    <select id="forDevsFilter" aria-label="Geliştirici filtresi">
+      <option value="all">Geliştirici: tümü</option>
+      <option value="true">Geliştirici: evet</option>
+      <option value="false">Geliştirici: hayır</option>
+    </select>
+    <select id="typeFilter" aria-label="Tür filtresi">
+      <option value="all">Tür: tümü</option>
+      <option value="TEXT">TEXT</option>
+      <option value="STRUCTURED">STRUCTURED</option>
+      <option value="IMAGE">IMAGE</option>
+    </select>
+    <button id="clearBtn" class="btn" type="button">Temizle</button>
+  </section>
+
+  <main>
+    <div id="status" class="status" role="status" aria-live="polite">Yükleniyor…</div>
+
+    <div id="fallback" class="fallback" hidden>
+      <h2>JSON dosyasını bulamadım</h2>
+      <p>
+        Sayfa dosyayı doğrudan <code>file://</code> üzerinden açamıyor olabilir.
+        Ya bu klasörde <code>python3 -m http.server</code> gibi basit bir sunucu başlatın,
+        ya da <code>prompts-clean.json</code> dosyasını aşağıdan seçin.
+      </p>
+      <input id="fileInput" type="file" accept=".json,application/json" aria-label="prompts-clean.json dosyasını seç">
+    </div>
+
+    <div id="list" class="list"></div>
+    <button id="loadMore" class="btn" type="button" hidden>Daha fazla göster</button>
+  </main>
+
+  <template id="cardTemplate">
+    <article class="card">
+      <div class="card-head">
+        <h2 class="act"></h2>
+        <button class="btn copy" type="button">Copy</button>
+      </div>
+      <div class="meta">
+        <span class="badge type"></span>
+        <span class="badge dev">Geliştirici</span>
+        <span class="contributor"></span>
+        <span class="len"></span>
+      </div>
+      <pre class="prompt"></pre>
+      <div class="card-actions">
+        <button class="toggle" type="button" hidden>Tamamını göster</button>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var PAGE_SIZE = 40;
+      var PREVIEW_CHARS = 600;
+      var SEARCH_DEBOUNCE_MS = 150;
+      var THEME_KEY = "pg-theme";
+
+      var state = {
+        all: [],
+        filtered: [],
+        shown: 0,
+        query: "",
+        forDevs: "all",
+        type: "all",
+      };
+
+      var els = {
+        search: document.getElementById("search"),
+        forDevs: document.getElementById("forDevsFilter"),
+        type: document.getElementById("typeFilter"),
+        clear: document.getElementById("clearBtn"),
+        list: document.getElementById("list"),
+        status: document.getElementById("status"),
+        stats: document.getElementById("stats"),
+        loadMore: document.getElementById("loadMore"),
+        theme: document.getElementById("themeToggle"),
+        fallback: document.getElementById("fallback"),
+        fileInput: document.getElementById("fileInput"),
+        template: document.getElementById("cardTemplate"),
+      };
+
+      /* ---------- tema ---------- */
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) { /* gizli mod vb. */ }
+        els.theme.textContent = theme === "dark" ? "☀️ Açık tema" : "🌙 Koyu tema";
+      }
+
+      function initTheme() {
+        var saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) { /* yok say */ }
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light");
+      }
+
+      els.theme.addEventListener("click", function () {
+        var current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      /* ---------- kopyalama ---------- */
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "0";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          return navigator.clipboard.writeText(text).then(
+            function () { return true; },
+            function () { return fallbackCopy(text); }
+          );
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      /* ---------- kartlar ---------- */
+
+      function buildCard(p) {
+        var node = els.template.content.firstElementChild.cloneNode(true);
+        node.querySelector(".act").textContent = p.act || "(başlıksız)";
+
+        var typeBadge = node.querySelector(".badge.type");
+        typeBadge.textContent = p.type || "?";
+        typeBadge.classList.add("type-" + (p.type || "UNKNOWN"));
+
+        if (!p.forDevs) {
+          node.querySelector(".badge.dev").hidden = true;
+        }
+
+        var contrib = node.querySelector(".contributor");
+        if (p.contributor) {
+          contrib.textContent = p.contributor;
+        } else {
+          contrib.hidden = true;
+        }
+
+        node.querySelector(".len").textContent = p.prompt.length.toLocaleString("tr-TR") + " karakter";
+
+        var pre = node.querySelector(".prompt");
+        var isLong = p.prompt.length > PREVIEW_CHARS;
+        pre.textContent = isLong ? p.prompt.slice(0, PREVIEW_CHARS) + "\n…" : p.prompt;
+
+        var toggle = node.querySelector(".toggle");
+        if (isLong) {
+          toggle.hidden = false;
+          var expanded = false;
+          toggle.addEventListener("click", function () {
+            expanded = !expanded;
+            pre.textContent = expanded ? p.prompt : p.prompt.slice(0, PREVIEW_CHARS) + "\n…";
+            pre.classList.toggle("expanded", expanded);
+            toggle.textContent = expanded ? "Kısalt" : "Tamamını göster";
+          });
+        }
+
+        var copyBtn = node.querySelector(".copy");
+        copyBtn.addEventListener("click", function () {
+          copyText(p.prompt).then(function (ok) {
+            copyBtn.textContent = ok ? "Kopyalandı ✓" : "Kopyalanamadı";
+            clearTimeout(copyBtn._timer);
+            copyBtn._timer = setTimeout(function () {
+              copyBtn.textContent = "Copy";
+            }, 1500);
+          });
+        });
+
+        return node;
+      }
+
+      function updateStats() {
+        els.stats.textContent =
+          state.filtered.length.toLocaleString("tr-TR") + " / " +
+          state.all.length.toLocaleString("tr-TR") + " prompt";
+      }
+
+      function setStatus(text, isError) {
+        els.status.textContent = text || "";
+        els.status.classList.toggle("error", !!isError);
+      }
+
+      function renderNext() {
+        if (state.shown >= state.filtered.length) {
+          els.loadMore.hidden = true;
+          return;
+        }
+        var slice = state.filtered.slice(state.shown, state.shown + PAGE_SIZE);
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < slice.length; i++) {
+          frag.appendChild(buildCard(slice[i]));
+        }
+        els.list.appendChild(frag);
+        state.shown += slice.length;
+        updateStats();
+        var remaining = state.filtered.length - state.shown;
+        els.loadMore.hidden = remaining <= 0;
+        els.loadMore.textContent = "Daha fazla göster (" + remaining.toLocaleString("tr-TR") + " kaldı)";
+      }
+
+      function applyFilters() {
+        var q = state.query.trim().toLowerCase();
+        var devFilter = state.forDevs;
+        var typeFilter = state.type;
+        state.filtered = state.all.filter(function (p) {
+          if (devFilter !== "all" && String(p.forDevs) !== devFilter) return false;
+          if (typeFilter !== "all" && p.type !== typeFilter) return false;
+          if (q && p._search.indexOf(q) === -1) return false;
+          return true;
+        });
+        state.shown = 0;
+        els.list.replaceChildren();
+        els.loadMore.hidden = true;
+        updateStats();
+        if (state.filtered.length === 0) {
+          els.loadMore.hidden = true;
+          setStatus("Eşleşen prompt yok.");
+          return;
+        }
+        setStatus("");
+        renderNext();
+      }
+
+      /* ---------- veri ---------- */
+
+      function normalizeItem(item) {
+        if (!item || typeof item !== "object") return null;
+        if (typeof item.act !== "string" || typeof item.prompt !== "string") return null;
+        var p = {
+          act: item.act.trim(),
+          prompt: item.prompt,
+          forDevs: item.forDevs === true || item.forDevs === "true",
+          type: String(item.type || "").trim().toUpperCase(),
+          contributor: typeof item.contributor === "string" ? item.contributor.trim() : "",
+        };
+        if (!p.act || !p.prompt) return null;
+        p._search = (p.act + "\n" + p.contributor + "\n" + p.prompt).toLowerCase();
+        return p;
+      }
+
+      function loadData(items, source) {
+        if (!Array.isArray(items)) {
+          setStatus("Geçersiz veri: JSON bir dizi olmalı.", true);
+          return;
+        }
+        var normalized = [];
+        for (var i = 0; i < items.length; i++) {
+          var p = normalizeItem(items[i]);
+          if (p) normalized.push(p);
+        }
+        state.all = normalized;
+        els.fallback.hidden = true;
+        els.list.replaceChildren();
+        if (state.all.length === 0) {
+          state.filtered = [];
+          updateStats();
+          setStatus("Veri dosyasında geçerli prompt yok.", true);
+          return;
+        }
+        setStatus(source === "file" ? "Dosya yüklendi." : "");
+        applyFilters();
+      }
+
+      function loadFile(file) {
+        if (!file) return;
+        setStatus("Dosya okunuyor…");
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            loadData(JSON.parse(String(reader.result)), "file");
+          } catch (e) {
+            setStatus("JSON okunamadı: " + e.message, true);
+          }
+        };
+        reader.onerror = function () {
+          setStatus("Dosya okunamadı.", true);
+        };
+        reader.readAsText(file);
+      }
+
+      function fetchData() {
+        setStatus("Yükleniyor…");
+        fetch("./prompts-clean.json", { cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            loadData(data, "fetch");
+          })
+          .catch(function (err) {
+            els.fallback.hidden = false;
+            setStatus("prompts-clean.json yüklenemedi (" + err.message + ").", true);
+          });
+      }
+
+      /* ---------- olaylar ---------- */
+
+      var searchTimer = null;
+      els.search.addEventListener("input", function () {
+        var value = els.search.value;
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          state.query = value;
+          applyFilters();
+        }, SEARCH_DEBOUNCE_MS);
+      });
+
+      els.forDevs.addEventListener("change", function () {
+        state.forDevs = els.forDevs.value;
+        applyFilters();
+      });
+
+      els.type.addEventListener("change", function () {
+        state.type = els.type.value;
+        applyFilters();
+      });
+
+      els.clear.addEventListener("click", function () {
+        els.search.value = "";
+        els.forDevs.value = "all";
+        els.type.value = "all";
+        state.query = "";
+        state.forDevs = "all";
+        state.type = "all";
+        applyFilters();
+        els.search.focus();
+      });
+
+      els.loadMore.addEventListener("click", renderNext);
+
+      els.fileInput.addEventListener("change", function () {
+        loadFile(els.fileInput.files && els.fileInput.files[0]);
+      });
+
+      // Sürükle-bırak ile JSON yükleme.
+      document.addEventListener("dragover", function (e) { e.preventDefault(); });
+      document.addEventListener("drop", function (e) {
+        e.preventDefault();
+        var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file && /\.json$/i.test(file.name)) loadFile(file);
+      });
+
+      /* ---------- başlat ---------- */
+
+      initTheme();
+      if (!els.template || !els.list) {
+        setStatus("Sayfa şablonu bulunamadı.", true);
+        return;
+      }
+      fetchData();
+    })();
+  </script>
+</body>
+</html>
