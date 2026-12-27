@@ -210,10 +210,12 @@
     .badge.type-TEXT { background: #dbeafe; color: #1d4ed8; }
     .badge.type-STRUCTURED { background: #ede9fe; color: #6d28d9; }
     .badge.type-IMAGE { background: #dcfce7; color: #15803d; }
+    .badge.type-SYSTEM { background: #fee2e2; color: #b91c1c; }
     .badge.dev { background: #fef3c7; color: #b45309; }
     [data-theme="dark"] .badge.type-TEXT { background: #172554; color: #93c5fd; }
     [data-theme="dark"] .badge.type-STRUCTURED { background: #2e1065; color: #c4b5fd; }
     [data-theme="dark"] .badge.type-IMAGE { background: #052e16; color: #86efac; }
+    [data-theme="dark"] .badge.type-SYSTEM { background: #450a0a; color: #fca5a5; }
     [data-theme="dark"] .badge.dev { background: #451a03; color: #fcd34d; }
 
     .contributor::before { content: "@"; }
@@ -293,6 +295,7 @@
       <option value="TEXT">TEXT</option>
       <option value="STRUCTURED">STRUCTURED</option>
       <option value="IMAGE">IMAGE</option>
+      <option value="SYSTEM">SYSTEM</option>
     </select>
     <button id="favFilter" class="btn fav-filter" type="button" aria-pressed="false">★ Sadece Favoriler (<span id="favCount" class="fav-count">0</span>)</button>
     <button id="clearBtn" class="btn" type="button">Temizle</button>
@@ -711,15 +714,25 @@
         reader.readAsText(file);
       }
 
+      function fetchJson(url) {
+        return fetch(url, { cache: "no-store" }).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        });
+      }
+
       function fetchData() {
         setStatus("Yükleniyor…");
-        fetch("./prompts-clean.json", { cache: "no-store" })
-          .then(function (res) {
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            return res.json();
-          })
-          .then(function (data) {
-            loadData(data, "fetch");
+        var basePromise = fetchJson("./prompts-clean.json");
+        var rulesPromise = fetchJson("./system-rules.json").catch(function () {
+          return [];
+        });
+        Promise.all([basePromise, rulesPromise])
+          .then(function (results) {
+            var base = results[0];
+            var rules = Array.isArray(results[1]) ? results[1] : [];
+            var merged = rules.concat(Array.isArray(base) ? base : []);
+            loadData(merged, "fetch");
           })
           .catch(function (err) {
             els.fallback.hidden = false;
