@@ -18,6 +18,7 @@
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
       --ok: #15803d;
       --bad: #b91c1c;
+      --star: #d97706;
     }
     [data-theme="dark"] {
       --bg: #0b0f17;
@@ -32,6 +33,7 @@
       --shadow: none;
       --ok: #4ade80;
       --bad: #f87171;
+      --star: #fbbf24;
     }
 
     * { box-sizing: border-box; }
@@ -84,6 +86,13 @@
       color: #fff;
     }
     .btn.primary:hover { opacity: 0.92; color: #fff; }
+    .fav-filter.active {
+      border-color: var(--star);
+      color: var(--star);
+      background: var(--panel);
+    }
+    .fav-filter.active:hover { color: var(--star); }
+    .fav-filter .fav-count { font-variant-numeric: tabular-nums; }
 
     .controls {
       display: flex;
@@ -155,12 +164,30 @@
       justify-content: space-between;
       gap: 12px;
     }
+    .card-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .act {
       font-size: 16px;
       font-weight: 600;
       margin: 0;
       word-break: break-word;
     }
+    .act.clickable { cursor: pointer; }
+    .act.clickable:hover { color: var(--accent); }
+    .act:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    .btn.fav {
+      padding: 6px 9px;
+      font-size: 15px;
+      line-height: 1;
+    }
+    .btn.fav.active {
+      color: var(--star);
+      border-color: var(--star);
+    }
+    .btn.fav.active:hover { color: var(--star); }
     .meta {
       display: flex;
       flex-wrap: wrap;
@@ -203,10 +230,22 @@
       line-height: 1.55;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-      max-height: 260px;
-      overflow: auto;
+      position: relative;
     }
-    .prompt.expanded { max-height: none; }
+    .prompt.collapsed {
+      max-height: calc(3 * 1.55em + 22px);
+      overflow: hidden;
+    }
+    .prompt.collapsed::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.6em;
+      background: linear-gradient(to bottom, transparent, var(--code-bg));
+      pointer-events: none;
+    }
 
     .card-actions { margin-top: 8px; display: flex; gap: 8px; }
     .toggle {
@@ -255,6 +294,7 @@
       <option value="STRUCTURED">STRUCTURED</option>
       <option value="IMAGE">IMAGE</option>
     </select>
+    <button id="favFilter" class="btn fav-filter" type="button" aria-pressed="false">★ Sadece Favoriler (<span id="favCount" class="fav-count">0</span>)</button>
     <button id="clearBtn" class="btn" type="button">Temizle</button>
   </section>
 
@@ -279,7 +319,10 @@
     <article class="card">
       <div class="card-head">
         <h2 class="act"></h2>
-        <button class="btn copy" type="button">Copy</button>
+        <div class="card-tools">
+          <button class="btn fav" type="button" aria-pressed="false" aria-label="Favorilere ekle">☆</button>
+          <button class="btn copy" type="button">Copy</button>
+        </div>
       </div>
       <div class="meta">
         <span class="badge type"></span>
@@ -287,9 +330,9 @@
         <span class="contributor"></span>
         <span class="len"></span>
       </div>
-      <pre class="prompt"></pre>
+      <pre class="prompt collapsed"></pre>
       <div class="card-actions">
-        <button class="toggle" type="button" hidden>Tamamını göster</button>
+        <button class="toggle" type="button" aria-expanded="false" hidden>Devamını göster</button>
       </div>
     </article>
   </template>
@@ -299,9 +342,11 @@
       "use strict";
 
       var PAGE_SIZE = 40;
-      var PREVIEW_CHARS = 600;
       var SEARCH_DEBOUNCE_MS = 150;
       var THEME_KEY = "pg-theme";
+      var FAV_KEY = "promptncy_favs";
+
+      var favs = {};
 
       var state = {
         all: [],
@@ -310,6 +355,7 @@
         query: "",
         forDevs: "all",
         type: "all",
+        onlyFavs: false,
       };
 
       var els = {
@@ -317,6 +363,8 @@
         forDevs: document.getElementById("forDevsFilter"),
         type: document.getElementById("typeFilter"),
         clear: document.getElementById("clearBtn"),
+        favFilter: document.getElementById("favFilter"),
+        favCount: document.getElementById("favCount"),
         list: document.getElementById("list"),
         status: document.getElementById("status"),
         stats: document.getElementById("stats"),
@@ -383,11 +431,55 @@
         return Promise.resolve(fallbackCopy(text));
       }
 
+      /* ---------- favoriler ---------- */
+
+      function loadFavs() {
+        favs = {};
+        try {
+          var raw = localStorage.getItem(FAV_KEY);
+          var arr = raw ? JSON.parse(raw) : [];
+          if (Array.isArray(arr)) {
+            for (var i = 0; i < arr.length; i++) {
+              if (typeof arr[i] === "string") favs[arr[i]] = true;
+            }
+          }
+        } catch (e) { /* gizli mod veya bozuk veri */ }
+      }
+
+      function saveFavs() {
+        try {
+          localStorage.setItem(FAV_KEY, JSON.stringify(Object.keys(favs)));
+        } catch (e) { /* yok say */ }
+      }
+
+      function favCount() {
+        if (!state.all.length) return Object.keys(favs).length;
+        var n = 0;
+        for (var i = 0; i < state.all.length; i++) {
+          if (favs[state.all[i]._id]) n++;
+        }
+        return n;
+      }
+
+      function updateFavCount() {
+        if (!els.favCount) return;
+        els.favCount.textContent = favCount().toLocaleString("tr-TR");
+      }
+
+      function hashStr(s) {
+        var h = 5381;
+        for (var i = 0; i < s.length; i++) {
+          h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+        }
+        return (h >>> 0).toString(36);
+      }
+
       /* ---------- kartlar ---------- */
 
       function buildCard(p) {
         var node = els.template.content.firstElementChild.cloneNode(true);
-        node.querySelector(".act").textContent = p.act || "(başlıksız)";
+        var title = node.querySelector(".act");
+        title.textContent = p.act || "(başlıksız)";
 
         var typeBadge = node.querySelector(".badge.type");
         typeBadge.textContent = p.type || "?";
@@ -407,23 +499,88 @@
         node.querySelector(".len").textContent = p.prompt.length.toLocaleString("tr-TR") + " karakter";
 
         var pre = node.querySelector(".prompt");
-        var isLong = p.prompt.length > PREVIEW_CHARS;
-        pre.textContent = isLong ? p.prompt.slice(0, PREVIEW_CHARS) + "\n…" : p.prompt;
+        pre.textContent = p.prompt;
+        pre.classList.add("collapsed");
 
         var toggle = node.querySelector(".toggle");
-        if (isLong) {
-          toggle.hidden = false;
-          var expanded = false;
-          toggle.addEventListener("click", function () {
-            expanded = !expanded;
-            pre.textContent = expanded ? p.prompt : p.prompt.slice(0, PREVIEW_CHARS) + "\n…";
-            pre.classList.toggle("expanded", expanded);
-            toggle.textContent = expanded ? "Kısalt" : "Tamamını göster";
-          });
+        var collapsible = false;
+        var expanded = false;
+
+        function setExpanded(open) {
+          expanded = open;
+          pre.classList.toggle("collapsed", !open);
+          toggle.textContent = open ? "Gizle" : "Devamını göster";
+          toggle.setAttribute("aria-expanded", String(open));
+          title.setAttribute("aria-expanded", String(open));
         }
 
+        function toggleCard() {
+          if (!collapsible) return;
+          setExpanded(!expanded);
+        }
+
+        title.addEventListener("click", toggleCard);
+        title.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+            e.preventDefault();
+            toggleCard();
+          }
+        });
+
+        toggle.addEventListener("click", function (e) {
+          e.stopPropagation();
+          toggleCard();
+        });
+
+        // Kart listeye eklendikten sonra 3 satırı aşıp aşmadığını ölç.
+        node._checkCollapse = function () {
+          var overflowing = pre.scrollHeight > pre.clientHeight + 1;
+          collapsible = overflowing;
+          if (overflowing) {
+            toggle.hidden = false;
+            title.classList.add("clickable");
+            title.setAttribute("role", "button");
+            title.setAttribute("tabindex", "0");
+            setExpanded(false);
+          } else {
+            pre.classList.remove("collapsed");
+            toggle.hidden = true;
+            title.classList.remove("clickable");
+            title.removeAttribute("role");
+            title.removeAttribute("tabindex");
+            title.removeAttribute("aria-expanded");
+          }
+        };
+
+        var favBtn = node.querySelector(".fav");
+        function syncFav() {
+          var on = !!favs[p._id];
+          favBtn.textContent = on ? "★" : "☆";
+          favBtn.classList.toggle("active", on);
+          favBtn.setAttribute("aria-pressed", String(on));
+          favBtn.setAttribute("aria-label", on ? "Favorilerden çıkar" : "Favorilere ekle");
+          favBtn.title = on ? "Favorilerden çıkar" : "Favorilere ekle";
+        }
+        syncFav();
+
+        favBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (favs[p._id]) {
+            delete favs[p._id];
+          } else {
+            favs[p._id] = true;
+          }
+          saveFavs();
+          syncFav();
+          updateFavCount();
+          if (state.onlyFavs && !favs[p._id]) {
+            applyFilters();
+          }
+        });
+
         var copyBtn = node.querySelector(".copy");
-        copyBtn.addEventListener("click", function () {
+        copyBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
           copyText(p.prompt).then(function (ok) {
             copyBtn.textContent = ok ? "Kopyalandı ✓" : "Kopyalanamadı";
             clearTimeout(copyBtn._timer);
@@ -454,10 +611,16 @@
         }
         var slice = state.filtered.slice(state.shown, state.shown + PAGE_SIZE);
         var frag = document.createDocumentFragment();
+        var nodes = [];
         for (var i = 0; i < slice.length; i++) {
-          frag.appendChild(buildCard(slice[i]));
+          var card = buildCard(slice[i]);
+          nodes.push(card);
+          frag.appendChild(card);
         }
         els.list.appendChild(frag);
+        for (var j = 0; j < nodes.length; j++) {
+          if (typeof nodes[j]._checkCollapse === "function") nodes[j]._checkCollapse();
+        }
         state.shown += slice.length;
         updateStats();
         var remaining = state.filtered.length - state.shown;
@@ -470,6 +633,7 @@
         var devFilter = state.forDevs;
         var typeFilter = state.type;
         state.filtered = state.all.filter(function (p) {
+          if (state.onlyFavs && !favs[p._id]) return false;
           if (devFilter !== "all" && String(p.forDevs) !== devFilter) return false;
           if (typeFilter !== "all" && p.type !== typeFilter) return false;
           if (q && p._search.indexOf(q) === -1) return false;
@@ -479,6 +643,7 @@
         els.list.replaceChildren();
         els.loadMore.hidden = true;
         updateStats();
+        updateFavCount();
         if (state.filtered.length === 0) {
           els.loadMore.hidden = true;
           setStatus("Eşleşen prompt yok.");
@@ -502,6 +667,7 @@
         };
         if (!p.act || !p.prompt) return null;
         p._search = (p.act + "\n" + p.contributor + "\n" + p.prompt).toLowerCase();
+        p._id = hashStr(p.act + "\u0001" + p.contributor + "\u0001" + p.prompt) + ":" + p.prompt.length;
         return p;
       }
 
@@ -583,6 +749,17 @@
         applyFilters();
       });
 
+      function syncFavFilter() {
+        els.favFilter.setAttribute("aria-pressed", String(state.onlyFavs));
+        els.favFilter.classList.toggle("active", state.onlyFavs);
+      }
+
+      els.favFilter.addEventListener("click", function () {
+        state.onlyFavs = !state.onlyFavs;
+        syncFavFilter();
+        applyFilters();
+      });
+
       els.clear.addEventListener("click", function () {
         els.search.value = "";
         els.forDevs.value = "all";
@@ -590,6 +767,8 @@
         state.query = "";
         state.forDevs = "all";
         state.type = "all";
+        state.onlyFavs = false;
+        syncFavFilter();
         applyFilters();
         els.search.focus();
       });
@@ -611,6 +790,8 @@
       /* ---------- başlat ---------- */
 
       initTheme();
+      loadFavs();
+      updateFavCount();
       if (!els.template || !els.list) {
         setStatus("Sayfa şablonu bulunamadı.", true);
         return;
