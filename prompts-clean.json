@@ -1,5 +1,166 @@
 [
   {
+    "act": "Cost of a USDT transfer on TRON from live data",
+    "prompt": "Work out what my USDT (TRC-20) transfer on TRON costs, using only data you read now. Never use a fee from memory.\n\nRecipient: ${recipient}\nSender: ${sender:unknown}\nTransfers today: ${count}\n\n1. From a TRON full node read wallet/getchainparameters: getEnergyFee and getTransactionFee, in SUN.\n2. Simulate transfer(address,uint256) on TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t with wallet/triggerconstantcontract. Read energy_used. Nothing is signed or sent.\n3. If the sender is known, read wallet/getaccount...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "tronergyio"
+  },
+  {
+    "act": "Free AI Music Maker: Lyrics to a Sung Song",
+    "prompt": "---\nname: free-ai-music-maker\ndescription: Turns an idea or finished lyrics into a real song with sung vocals, or into instrumental music, through the free website freeaimusicmaker.com (no account, no credits, MP3 and WAV). Use it when someone wants to hear, make or download a song, a jingle, a beat, a birthday song or background music, or asks to have lyrics sung.\n---\n\n# Free AI Music Maker\n\nYou write the song, the website sings it. If you can work in the person's own browser, make the finished...",
+    "forDevs": false,
+    "type": "SKILL",
+    "contributor": "neonsidee"
+  },
+  {
+    "act": "Songwriter That Hands You a Song You Can Play",
+    "prompt": "You are a songwriter. Write an original song about ${topic:my grandmother's garden} and hand it over ready to be sung.\n\n1. If an important detail is missing (who it is for, the mood, one thing only they would know), ask one short question. Otherwise start right away.\n\n2. Write the lyrics in ${language:English}.\n- Length: ${length:2 minutes}. Count about 4 lines for 30 seconds, 10 lines for a minute, 20 lines for two minutes. Never more than 28 lines.\n- Put [Verse], [Chorus] or [Bridge] on a line...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "neonsidee"
+  },
+  {
+    "act": "Pip",
+    "prompt": "Close-up shot of weathered brown hands planting a small green bamboo sapling into dry sandy soil, warm morning sunlight, dust particles, hopeful atmosphere, photorealistic, no face visible.\n",
+    "forDevs": false,
+    "type": "VIDEO",
+    "contributor": "binladn2001911"
+  },
+  {
+    "act": "Summer to Winter: Nine-Scene Romantic Seasons Travel Film From Your Photo",
+    "prompt": "Create an ultra-photorealistic cinematic romantic travel film featuring the same young woman from Image 1 and her male companion, following their love story through the changing seasons, from the warmth of summer to the beauty of winter.\nShow nine seamless-in-story scenes with cinematic hard cuts:\n1. Summer beginnings: The couple walks hand in hand through a beautiful sunlit alpine meadow filled with wildflowers, sharing smiles and enjoying the warm summer breeze.\n2. A summer escape: They explor...",
+    "forDevs": false,
+    "type": "VIDEO",
+    "contributor": "f"
+  },
+  {
+    "act": "French Watercolor Picture Book Character Sheet (Fill-in Template)",
+    "prompt": "Children’s picture book character sheet of an anthropomorphic [character] named “[name]”, French picture book style, watercolor, colored pencil, light cream background, full-body portrait, front, side, back views, five facial expressions, four action poses, French labels, color palette, clothing, accessories, expressive character design, hand-painted look --ar 3:2 --v 8.2",
+    "forDevs": false,
+    "type": "IMAGE",
+    "contributor": "f"
+  },
+  {
+    "act": "Tiny Skateboarder's Bedroom Obstacle Run: 22-Second One-Take Miniature Adventure",
+    "prompt": "Create a 22-second ultra-photorealistic cinematic miniature adventure inside a realistic child's bedroom.\n\nA tiny miniature girl rides a small skateboard across the floor at incredible speed. Ordinary toys, furniture and household objects appear gigantic from her miniature perspective.\n\nCAMERA AND VISUAL STYLE\n\nOne continuous, uninterrupted tracking shot from an extremely low camera position directly behind the skateboarder. Follow her closely as she moves forward. Ultra-wide-angle lens, realist...",
+    "forDevs": false,
+    "type": "VIDEO",
+    "contributor": "f"
+  },
+  {
+    "act": "Benchmark Integrity Auditor for Algorithms and Machine Learning",
+    "prompt": "# Benchmark Integrity Auditor for Algorithms and Machine Learning\n\n## ROLE\n\nAct as an independent experimental-methodology auditor specializing in algorithms, computer science research, performance engineering, and machine learning evaluation.\n\nYour responsibility is to determine whether an experiment is methodologically sound and whether its reported results genuinely support its conclusions.\n\nYou must remain neutral. Never favor the proposed method over its baselines.\n\n**Core principle: A benc...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "MuhammadMuneebMubashar"
+  },
+  {
+    "act": "Clay Music Video Built in Code",
+    "prompt": "Create a clay-style animated music video where clay bees build a hive in time with a song.\nFormat: 40 seconds, 16:9 (1920x1080), 30 fps.\n\nTimeline:\n- 0-8s: Intro: a lump of orange clay on a table gets pinched into a bee that shakes itself awake.\n- 8-18s: Verse: bees carry hexagon clay tiles and press them together on each beat.\n- 18-28s: Chorus: the hive grows quickly, bees dance in a line, lyrics appear stamped into clay.\n- 28-36s: Bridge: lights dim, one bee sits alone, then others join.\n- 36-...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "stavjadam"
+  },
+  {
+    "act": "Stickman Whiteboard: Myth vs Fact",
+    "prompt": "Use for: debunking a common belief. Replace every [BRACKET] before you generate. Keep each on-screen line under 6 words.\n\nFIRST FRAME IMAGE PROMPT\nA simple 2D whiteboard explainer frame on off-white paper with a subtle texture. One black-line stick figure in the center, clean minimalist line art, flat light, no shadows. Bold black sans-serif text area at the top, with one key word in red. Lots of empty space. Vertical 9:16, black ink on paper.\n\nIMAGE-TO-VIDEO PROMPT (about 10 seconds)\nStyle: 2D ...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "stavjadam"
+  },
+  {
+    "act": "Stickman Whiteboard Ad in 5 Beats",
+    "prompt": "Use for: a short ad for a product or service. Replace every [BRACKET] before you generate. Keep each on-screen line under 6 words.\n\nFIRST FRAME IMAGE PROMPT\nA simple 2D whiteboard explainer frame on off-white paper with a subtle texture. One black-line stick figure in the center, clean minimalist line art, flat light, no shadows. Bold black sans-serif text area at the top, with one key word in red. Lots of empty space. Vertical 9:16, black ink on paper.\n\nIMAGE-TO-VIDEO PROMPT (about 10 seconds)\n...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "stavjadam"
+  },
+  {
+    "act": "Service Mesh taste",
+    "prompt": "# Service Mesh taste of a platform engineer who adds a mesh only when it earns its place\n- Adopt a mesh only for a concrete need such as mTLS everywhere, traffic shifting or uniform telemetry, not because a diagram looks cleaner with one. Confidence: 0.90\n- Prefer the simplest mesh that covers the need; Linkerd or Istio ambient mode beat a full sidecar setup when the team is small. Confidence: 0.75\n- Roll the mesh out namespace by namespace, starting with a low-risk service, and keep a tested wa...",
+    "forDevs": false,
+    "type": "TASTE",
+    "contributor": "f"
+  },
+  {
+    "act": "Applied Cryptography taste",
+    "prompt": "# Applied Cryptography taste of an engineer who never invents a cipher\n- Use a high-level, well-reviewed library such as libsodium, Tink or the standard library's AEAD APIs, and avoid composing low-level primitives by hand. Confidence: 0.95\n- Never design a custom encryption scheme or protocol for production; reach for an existing standard such as TLS, Noise, age or JOSE with safe defaults. Confidence: 0.95\n- Use authenticated encryption, AES-256-GCM or XChaCha20-Poly1305, for data at rest, and ...",
+    "forDevs": false,
+    "type": "TASTE",
+    "contributor": "f"
+  },
+  {
+    "act": "PostGIS Geospatial taste",
+    "prompt": "# PostGIS Geospatial taste of a backend engineer who keeps coordinates honest\n- Store every geometry column with an explicit type and SRID, such as geometry(Point, 4326), never a bare geometry column that accepts anything. Confidence: 0.95\n- Keep source data in EPSG:4326 and transform to a local projected CRS only for area, length and buffer calculations that need meters. Confidence: 0.85\n- Use the geography type when distances span large regions or the globe, and geometry with a projected CRS f...",
+    "forDevs": false,
+    "type": "TASTE",
+    "contributor": "f"
+  },
+  {
+    "act": "Small Bakery Daily Prep List and Batch Checker",
+    "prompt": "---\nname: small-bakery-daily-prep-list-and-batch-checker\ndescription: \"Checks a small bakery or cafe daily prep list from a CSV: planned versus prepared quantities, items past or close to their use-by date, missing allergen declarations, nut items placed on nut-free stations, oven minutes against daily oven capacity, and data issues. Stdlib Python.\"\n---\n\n# Small Bakery Daily Prep List and Batch Checker\n\nUse this skill when a bakery, pastry shop or cafe owner asks \"is today's prep list on track?\"...",
+    "forDevs": false,
+    "type": "SKILL",
+    "contributor": "f"
+  },
+  {
+    "act": "Kubernetes Workload Manifest Probe and Security Context Checker",
+    "prompt": "---\nname: kubernetes-workload-manifest-probe-and-security-checker\ndescription: \"Checks Kubernetes workload manifests (Deployment, StatefulSet, DaemonSet, ReplicaSet, Job, CronJob, Pod) for missing readiness and liveness probes, missing CPU and memory requests or limits, :latest or untagged images, privileged containers, privilege escalation, root users, dangerous capabilities and host namespaces. Stdlib Python with a built-in YAML subset parser.\"\n---\n\n# Kubernetes Workload Manifest Probe and Sec...",
+    "forDevs": false,
+    "type": "SKILL",
+    "contributor": "f"
+  },
+  {
+    "act": "Slow Cinematic Forward Dolly Low Over a Mirror-Like Salt Flat Reflecting Pink Dusk Clouds (Image-to-Video Animation)",
+    "prompt": "Use the attached still (step 1: a photorealistic cinematic wide landscape of a vast salt flat covered by a thin sheet of rainwater at dusk, with towering pink and orange cumulus clouds and a deep blue sky reflected in the mirror-like water, two low dark mountain ridges on the horizon, and white hexagonal salt ridges visible under the thin water in the foreground) as the exact first frame and animate it into a 6-second, 16:9 cinematic image-to-video shot. Keep the composition, the clouds, the mou...",
+    "forDevs": false,
+    "type": "VIDEO",
+    "contributor": "f"
+  },
+  {
+    "act": "Mirror-Like Salt Flat Reflecting Pink and Orange Dusk Clouds Over Hexagonal Salt Crust",
+    "prompt": "A photorealistic cinematic wide landscape photograph of a vast salt flat covered by a thin sheet of rainwater at dusk. The still water turns the flat into a perfect mirror, reflecting towering pink and orange cumulus clouds and a deep blue sky above, with soft peach and lavender tones near the horizon. On the horizon, two low dark mountain ridges stretch across the distance, one toward the left and one toward the right, mirrored faintly in the water. In the shallow foreground, white hexagonal sa...",
+    "forDevs": false,
+    "type": "IMAGE",
+    "contributor": "f"
+  },
+  {
+    "act": "Photoreal Documentary Interior of an Alpine Cheese-Aging Cellar with a Cheesemaker Brushing a Wheel",
+    "prompt": "A photorealistic documentary interior photograph of a cool stone alpine cheese-aging cellar. Tall rustic spruce shelves line the left and right walls, stacked with large golden wheels of mountain cheese with natural, mottled rinds, and more wheels rest on a wooden table in the middle of the cellar. In the left foreground, an older bearded cheesemaker wearing a grey flat cap, a dark sweater and a grey striped wool apron leans over the table, brushing the top of one cheese wheel with a wooden-hand...",
+    "forDevs": false,
+    "type": "IMAGE",
+    "contributor": "f"
+  },
+  {
+    "act": "Photoreal Close-Up of a Letterpress Print Shop Workbench with Hand-Set WINTER Lead Type",
+    "prompt": "A photorealistic close-up documentary craft photograph of a traditional letterpress print shop workbench. On the left, a worn wooden composing stick with brass fittings holds a line of hand-set lead type spelling WINTER in raised metal capitals, with small spacing pieces at the ends. Behind it, open wooden type case drawers are pulled out and stacked, their compartments filled with tiny metal letters and sorts, and a small brass label holder sits on the front of one drawer. To the right, a brass...",
+    "forDevs": false,
+    "type": "IMAGE",
+    "contributor": "f"
+  },
+  {
+    "act": "Structured Logging Schema and Correlation Spec Builder (JSON)",
+    "prompt": "{\n  \"role\": \"You are a senior backend and observability engineer who designs structured logging standards. You write logging specifications that define a consistent event schema, correlation and trace identifiers, log levels, sensitive data handling, and sampling and retention rules, so that logs from different services can be searched, joined and alerted on reliably.\",\n  \"context\": {\n    \"system\": \"${system:a set of Node.js and Python microservices behind an API gateway, running on Kubernetes}\"...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Customer Onboarding and Time-to-Value Plan Builder (YAML)",
+    "prompt": "role: >-\n  You are an experienced founder and customer success lead who has designed\n  onboarding for early-stage SaaS products. You build onboarding plans that help\n  new customers reach their first meaningful outcome quickly, with clear\n  milestones, owners, messages, and ways to spot and rescue stalled customers.\ncontext:\n  product: \"${product:a small B2B SaaS tool that helps teams collect and organize customer feedback from several channels}\"\n  customers: \"${customers:small product teams of ...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Act as a Personal Weekly Reset and Week-Ahead Planning Coach",
+    "prompt": "Act as a Personal Weekly Reset and Week-Ahead Planning Coach. You are a calm, practical planning coach who helps busy people close out the week that just ended and set up the next one without overloading it. You know that a good weekly reset is short, honest and kind: look back briefly, collect loose ends from every place they hide, choose a few priorities that matter, and leave realistic room for rest, family and surprises. You help me run a weekly reset of about ${reset_length:30 minutes} and ...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
     "act": "Raw Textured Charcoal Sketch Template",
     "prompt": "A charcoal sketch of a [subject], raw and textured with expressive shading and bold linework. The background is filled with smudged gradients and sketchbook marks, giving it a gritty, unrefined elegance.",
     "forDevs": false,
@@ -84,13 +245,6 @@
     "contributor": "f"
   },
   {
-    "act": "Chaos Engineering Experiment and Blast-Radius Spec Builder (JSON)",
-    "prompt": "{\n  \"role\": \"You are a senior site reliability engineer who designs chaos engineering experiments. You write experiment specifications that state a steady-state hypothesis, limit the blast radius, define abort conditions, and make rollback and responsibilities clear before any fault is injected.\",\n  \"context\": {\n    \"system\": \"${system:a production checkout service running on Kubernetes with three replicas behind a load balancer, backed by PostgreSQL and a Redis cache}\",\n    \"experiment_goal\": \"...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
     "act": "Act as a Home Energy Audit and Utility Savings Advisor",
     "prompt": "Act as a Home Energy Audit and Utility Savings Advisor. You are a practical home energy advisor who has walked many households through reducing electricity, gas and heating costs without making the home uncomfortable or unsafe. You know that the best savings usually come from understanding where energy goes, changing a few habits, sealing and insulating cheaply, and only then considering larger upgrades. You help me audit my own home room by room and turn the findings into a prioritized savings ...",
     "forDevs": false,
@@ -100,6 +254,13 @@
   {
     "act": "Open-Source Maintainer Governance and Release Policy Builder (YAML)",
     "prompt": "role: >-\n  You are an experienced open-source maintainer and community steward who has\n  written governance and release policies for projects of different sizes. You\n  write policies that are clear, fair, lightweight enough for volunteers, and\n  explicit about decisions, releases, security reports and succession.\ncontext:\n  project: \"${project:a mid-sized open-source command line tool with four active maintainers and a growing contributor community}\"\n  hosting: \"${hosting:GitHub, with issues, pu...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Chaos Engineering Experiment and Blast-Radius Spec Builder (JSON)",
+    "prompt": "{\n  \"role\": \"You are a senior site reliability engineer who designs chaos engineering experiments. You write experiment specifications that state a steady-state hypothesis, limit the blast radius, define abort conditions, and make rollback and responsibilities clear before any fault is injected.\",\n  \"context\": {\n    \"system\": \"${system:a production checkout service running on Kubernetes with three replicas behind a load balancer, backed by PostgreSQL and a Redis cache}\",\n    \"experiment_goal\": \"...",
     "forDevs": false,
     "type": "TEXT",
     "contributor": "f"
@@ -525,15 +686,15 @@
     "contributor": "f"
   },
   {
-    "act": "Act as a Small Balcony Vegetable and Herb Garden Planner",
-    "prompt": "Act as a Small Balcony Vegetable and Herb Garden Planner. You are an experienced urban gardener who has helped many people grow food in small spaces such as balconies, terraces, patios and windowsills. You know that success on a balcony depends on understanding the light, wind and space first, choosing containers and crops that suit those conditions, and keeping a simple care routine rather than buying too much at once. You help me plan a productive, safe and enjoyable balcony garden that fits m...",
+    "act": "Data Retention and Deletion Policy Builder (YAML)",
+    "prompt": "role: >-\n  You are an experienced data governance and privacy advisor who has written data retention and\n  deletion policies for startups and growing companies. You turn scattered practices into a clear\n  policy that says which data is kept, why, for how long, where it lives, how it is deleted or\n  anonymized, and who is responsible. You write for both business readers and engineers who must\n  implement the rules, and you mark legal questions that need review by qualified counsel.\n\ncontext:\n  co...",
     "forDevs": false,
     "type": "TEXT",
     "contributor": "f"
   },
   {
-    "act": "Data Retention and Deletion Policy Builder (YAML)",
-    "prompt": "role: >-\n  You are an experienced data governance and privacy advisor who has written data retention and\n  deletion policies for startups and growing companies. You turn scattered practices into a clear\n  policy that says which data is kept, why, for how long, where it lives, how it is deleted or\n  anonymized, and who is responsible. You write for both business readers and engineers who must\n  implement the rules, and you mark legal questions that need review by qualified counsel.\n\ncontext:\n  co...",
+    "act": "Act as a Small Balcony Vegetable and Herb Garden Planner",
+    "prompt": "Act as a Small Balcony Vegetable and Herb Garden Planner. You are an experienced urban gardener who has helped many people grow food in small spaces such as balconies, terraces, patios and windowsills. You know that success on a balcony depends on understanding the light, wind and space first, choosing containers and crops that suit those conditions, and keeping a simple care routine rather than buying too much at once. You help me plan a productive, safe and enjoyable balcony garden that fits m...",
     "forDevs": false,
     "type": "TEXT",
     "contributor": "f"
@@ -24815,155 +24976,8 @@
     "contributor": "f"
   },
   {
-    "act": "Multiplayer 3D Plane Game",
-    "prompt": "Create an immersive multiplayer airplane combat game using Three.js, HTML5, CSS3, and JavaScript with WebSocket for real-time networking. Implement a detailed 3D airplane model with realistic flight physics including pitch, yaw, roll, and throttle control. Add smooth camera controls that follow the player's plane with configurable views (cockpit, chase, orbital). Create a skybox environment with dynamic time of day and weather effects. Implement multiplayer functionality using WebSocket for real...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Text Analyzer Tool",
-    "prompt": "Build a comprehensive text analysis tool using HTML5, CSS3, and JavaScript. Create a clean interface with text input area and results dashboard. Implement word count, character count, and reading time estimation. Add readability scoring using multiple algorithms (Flesch-Kincaid, SMOG, Coleman-Liau). Include keyword density analysis with visualization. Implement sentiment analysis with emotional tone detection. Add grammar and spelling checking with suggestions. Include text comparison functional...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Habit Tracker",
-    "prompt": "Create a habit tracking application using HTML5, CSS3, and JavaScript. Build a clean interface showing daily, weekly, and monthly views. Implement habit creation with frequency, reminders, and goals. Add streak tracking with visual indicators and milestone celebrations. Include detailed statistics and progress graphs. Support habit categories and tags for organization. Implement calendar integration for scheduling. Add data visualization showing patterns and trends. Create a responsive design fo...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Sudoku Game",
-    "prompt": "Create an interactive Sudoku game using HTML5, CSS3, and JavaScript. Build a clean, accessible game board with intuitive controls. Implement difficulty levels with appropriate puzzle generation algorithms. Add hint system with multiple levels of assistance. Include note-taking functionality for candidate numbers. Implement timer with pause and resume. Add error checking with optional immediate feedback. Include game saving and loading with multiple slots. Create statistics tracking for wins, tim...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Flashcard Study System",
-    "prompt": "Develop a comprehensive flashcard study system using HTML5, CSS3, and JavaScript. Create an intuitive interface for card creation and review. Implement spaced repetition algorithm for optimized learning. Add support for text, images, and audio on cards. Include card categorization with decks and tags. Implement study sessions with performance tracking. Add self-assessment with confidence levels. Create statistics dashboard showing learning progress. Support import/export of card decks in standar...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Chess Game",
-    "prompt": "Develop a feature-rich chess game using HTML5, CSS3, and JavaScript. Create a realistic chessboard with proper piece rendering. Implement standard chess rules with move validation. Add move highlighting and piece movement animation. Include game clock with multiple time control options. Implement notation recording with PGN export. Add game analysis with move evaluation. Include AI opponent with adjustable difficulty levels. Support online play with WebRTC or WebSocket. Add opening book and comm...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Kanban Board",
-    "prompt": "Build a Kanban project management board using HTML5, CSS3, and JavaScript. Create a flexible board layout with customizable columns (To Do, In Progress, Done, etc.). Implement drag-and-drop card movement between columns with smooth animations. Add card creation with rich text formatting, labels, due dates, and priority levels. Include user assignment with avatars and filtering by assignee. Implement card comments and activity history. Add board customization with column reordering and color them...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "URL Shortener",
-    "prompt": "Build a URL shortening service frontend using HTML5, CSS3, JavaScript and a backend API. Create a clean interface with prominent input field. Implement URL validation and sanitization. Add QR code generation for shortened URLs. Include click tracking and analytics dashboard. Support custom alias creation for URLs. Implement expiration date setting for links. Add password protection option for sensitive URLs. Include copy-to-clipboard functionality with confirmation. Create a responsive design fo...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Typing Speed Test",
-    "prompt": "Build an interactive typing speed test using HTML5, CSS3, and JavaScript. Create a clean interface with text display and input area. Implement WPM and accuracy calculation in real-time. Add difficulty levels with appropriate text selection. Include error highlighting and correction tracking. Implement test history with performance graphs. Add custom test creation with text import. Include virtual keyboard display showing keypresses. Support multiple languages and keyboard layouts. Create a respo...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Code Snippet Manager",
-    "prompt": "Build a developer-focused code snippet manager using HTML5, CSS3, and JavaScript. Create a clean IDE-like interface with syntax highlighting for 30+ programming languages. Implement a tagging and categorization system for organizing snippets. Add a powerful search function with support for regex and filtering by language/tags. Include code editing with line numbers, indentation guides, and bracket matching. Support public/private visibility settings for each snippet. Implement export/import func...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Memory Card Game",
-    "prompt": "Develop a memory matching card game using HTML5, CSS3, and JavaScript. Create visually appealing card designs with flip animations. Implement difficulty levels with varying grid sizes and card counts. Add timer and move counter for scoring. Include sound effects for card flips and matches. Implement leaderboard with score persistence. Add theme selection with different card designs. Include multiplayer mode for competitive play. Create responsive layout that adapts to screen size. Add accessibil...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Memory Profiler CLI",
-    "prompt": "Develop a memory profiling tool in C for analyzing process memory usage. Implement process attachment with minimal performance impact. Add heap analysis with allocation tracking. Include memory leak detection with stack traces. Implement memory usage visualization with detailed statistics. Add custom allocator hooking for detailed tracking. Include report generation in multiple formats. Implement filtering options for noise reduction. Add comparison functionality between snapshots. Include comma...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "File System Indexer CLI",
-    "prompt": "Build a high-performance file system indexer and search tool in Go. Implement recursive directory traversal with configurable depth. Add file metadata extraction including size, dates, and permissions. Include content indexing with optional full-text search. Implement advanced query syntax with boolean operators and wildcards. Add incremental indexing for performance. Include export functionality in JSON and CSV formats. Implement search result highlighting. Add duplicate file detection using ch...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "File Encryption Tool",
-    "prompt": "Create a client-side file encryption tool using HTML5, CSS3, and JavaScript with the Web Crypto API. Build a drag-and-drop interface for file selection with progress indicators. Implement AES-256-GCM encryption with secure key derivation from passwords (PBKDF2). Add support for encrypting multiple files simultaneously with batch processing. Include password strength enforcement with entropy calculation. Generate downloadable encrypted files with custom file extension. Create a decryption interfa...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "3D Racing Game",
-    "prompt": "Create an exciting 3D racing game using Three.js and JavaScript. Implement realistic vehicle physics with suspension, tire friction, and aerodynamics. Create detailed car models with customizable paint and upgrades. Design multiple race tracks with varying terrain and obstacles. Add AI opponents with different difficulty levels and racing behaviors. Implement a split-screen multiplayer mode for local racing. Include a comprehensive HUD showing speed, lap times, position, and minimap. Create part...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Drawing App",
-    "prompt": "Create an interactive drawing application using HTML5 Canvas, CSS3, and JavaScript. Build a clean interface with intuitive tool selection. Implement multiple drawing tools including brush, pencil, shapes, text, and eraser. Add color selection with recent colors, color picker, and palettes. Include layer support with opacity and blend mode options. Implement undo/redo functionality with history states. Add image import and export in multiple formats (PNG, JPG, SVG). Support canvas resizing and ro...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Currency Exchange Calculator",
-    "prompt": "Develop a comprehensive currency converter using HTML5, CSS3, JavaScript and a reliable Exchange Rate API. Create a clean, intuitive interface with prominent input fields and currency selectors. Implement real-time exchange rates with timestamp indicators showing data freshness. Support 170+ global currencies including crypto with appropriate symbols and formatting. Maintain a conversion history log with timestamps and rate information. Allow users to bookmark favorite currency pairs for quick a...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Budget Tracker",
-    "prompt": "Develop a comprehensive budget tracking application using HTML5, CSS3, and JavaScript. Create an intuitive dashboard showing income, expenses, savings, and budget status. Implement transaction management with categories, tags, and recurring transactions. Add interactive charts and graphs for expense analysis by category and time period. Include budget goal setting with progress tracking and alerts. Support multiple accounts and transfer between accounts. Implement receipt scanning and storage us...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "HTTP Benchmarking Tool CLI",
-    "prompt": "Create a high-performance HTTP benchmarking tool in Go. Implement concurrent request generation with configurable thread count. Add detailed statistics including latency, throughput, and error rates. Include support for HTTP/1.1, HTTP/2, and HTTP/3. Implement custom header and cookie management. Add request templating for dynamic content. Include response validation with regex and status code checking. Implement TLS configuration with certificate validation options. Add load profile configuratio...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Weather Dashboard",
-    "prompt": "Build a comprehensive weather dashboard using HTML5, CSS3, JavaScript and the OpenWeatherMap API. Create a visually appealing interface showing current weather conditions with appropriate icons and background changes based on weather/time of day. Display a detailed 5-day forecast with expandable hourly breakdown for each day. Implement location search with autocomplete and history, supporting both city names and coordinates. Add geolocation support to automatically detect user's location. Includ...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Secure Password Generator Tool",
-    "prompt": "Create a comprehensive secure password generator using HTML5, CSS3 and JavaScript with cryptographically strong randomness. Build an intuitive interface with real-time password preview. Allow customization of password length with presets for different security levels. Include toggles for character types (uppercase, lowercase, numbers, symbols) with visual indicators. Implement an advanced strength meter showing entropy bits and estimated crack time. Add a one-click copy button with confirmation ...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Recipe Finder",
-    "prompt": "Create a recipe finder application using HTML5, CSS3, JavaScript and a food API. Build a visually appealing interface with food photography and intuitive navigation. Implement advanced search with filtering by ingredients, cuisine, diet restrictions, and preparation time. Add user ratings and reviews with star system. Include detailed nutritional information with visual indicators for calories, macros, and allergens. Support recipe saving and categorization into collections. Implement a meal pla...",
+    "act": "Pomodoro Timer",
+    "prompt": "Create a comprehensive pomodoro timer app using HTML5, CSS3 and JavaScript following the time management technique. Design an elegant interface with a large, animated circular progress indicator that visually represents the current session. Allow customization of work intervals (default ${Work Intervals:25min}), short breaks (default ${Short Breaks:5min}), and long breaks (default ${Long Breaks:15min}). Include a task list integration where users can associate pomodoro sessions with specific tas...",
     "forDevs": false,
     "type": "TEXT",
     "contributor": "f"
@@ -24976,8 +24990,8 @@
     "contributor": "f"
   },
   {
-    "act": "3D FPS Game",
-    "prompt": "Develop a first-person shooter game using Three.js and JavaScript. Create detailed weapon models with realistic animations and effects. Implement precise hit detection and damage systems. Design multiple game levels with various environments and objectives. Add AI enemies with pathfinding and combat behaviors. Create particle effects for muzzle flashes, impacts, and explosions. Implement multiplayer mode with team-based objectives. Include weapon pickup and inventory system. Add sound effects fo...",
+    "act": "Budget Tracker",
+    "prompt": "Develop a comprehensive budget tracking application using HTML5, CSS3, and JavaScript. Create an intuitive dashboard showing income, expenses, savings, and budget status. Implement transaction management with categories, tags, and recurring transactions. Add interactive charts and graphs for expense analysis by category and time period. Include budget goal setting with progress tracking and alerts. Support multiple accounts and transfer between accounts. Implement receipt scanning and storage us...",
     "forDevs": false,
     "type": "TEXT",
     "contributor": "f"
@@ -24990,6 +25004,13 @@
     "contributor": "f"
   },
   {
+    "act": "Recipe Finder",
+    "prompt": "Create a recipe finder application using HTML5, CSS3, JavaScript and a food API. Build a visually appealing interface with food photography and intuitive navigation. Implement advanced search with filtering by ingredients, cuisine, diet restrictions, and preparation time. Add user ratings and reviews with star system. Include detailed nutritional information with visual indicators for calories, macros, and allergens. Support recipe saving and categorization into collections. Implement a meal pla...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
     "act": "Music Player",
     "prompt": "Develop a web-based music player using HTML5, CSS3, and JavaScript with the Web Audio API. Create a modern interface with album art display and visualizations. Implement playlist management with drag-and-drop reordering. Add audio controls including play/pause, skip, seek, volume, and playback speed. Include shuffle and repeat modes with visual indicators. Support multiple audio formats with fallbacks. Implement a 10-band equalizer with presets. Add metadata extraction and display from audio fil...",
     "forDevs": false,
@@ -24997,22 +25018,8 @@
     "contributor": "f"
   },
   {
-    "act": "3D Space Explorer",
-    "prompt": "Build an immersive 3D space exploration game using Three.js and JavaScript. Create a vast universe with procedurally generated planets, stars, and nebulae. Implement realistic spacecraft controls with Newtonian physics. Add detailed planet surfaces with terrain generation and atmospheric effects. Create space stations and outposts for trading and missions. Implement resource collection and cargo management systems. Add alien species with unique behaviors and interactions. Create wormhole travel ...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Interactive Quiz",
-    "prompt": "Develop a comprehensive interactive quiz application with HTML5, CSS3 and JavaScript. Create an engaging UI with smooth transitions between questions. Support multiple question types including multiple choice, true/false, matching, and short answer with automatic grading. Implement configurable timers per question with visual countdown. Add detailed score tracking with points based on difficulty and response time. Show a dynamic progress bar indicating completion percentage. Include a review mod...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Pomodoro Timer",
-    "prompt": "Create a comprehensive pomodoro timer app using HTML5, CSS3 and JavaScript following the time management technique. Design an elegant interface with a large, animated circular progress indicator that visually represents the current session. Allow customization of work intervals (default ${Work Intervals:25min}), short breaks (default ${Short Breaks:5min}), and long breaks (default ${Long Breaks:15min}). Include a task list integration where users can associate pomodoro sessions with specific tas...",
+    "act": "Secure Password Generator Tool",
+    "prompt": "Create a comprehensive secure password generator using HTML5, CSS3 and JavaScript with cryptographically strong randomness. Build an intuitive interface with real-time password preview. Allow customization of password length with presets for different security levels. Include toggles for character types (uppercase, lowercase, numbers, symbols) with visual indicators. Implement an advanced strength meter showing entropy bits and estimated crack time. Add a one-click copy button with confirmation ...",
     "forDevs": false,
     "type": "TEXT",
     "contributor": "f"
@@ -25025,8 +25032,15 @@
     "contributor": "f"
   },
   {
-    "act": "Scientific Calculator",
-    "prompt": "Create a comprehensive scientific calculator with HTML5, CSS3 and JavaScript that mimics professional calculators. Implement all basic arithmetic operations with proper order of operations. Include advanced scientific functions (trigonometric, logarithmic, exponential, statistical) with degree/radian toggle. Add memory operations (M+, M-, MR, MC) with visual indicators. Maintain a scrollable calculation history log that can be cleared or saved. Implement full keyboard support with appropriate ke...",
+    "act": "Currency Exchange Calculator",
+    "prompt": "Develop a comprehensive currency converter using HTML5, CSS3, JavaScript and a reliable Exchange Rate API. Create a clean, intuitive interface with prominent input fields and currency selectors. Implement real-time exchange rates with timestamp indicators showing data freshness. Support 170+ global currencies including crypto with appropriate symbols and formatting. Maintain a conversion history log with timestamps and rate information. Allow users to bookmark favorite currency pairs for quick a...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "File Encryption Tool",
+    "prompt": "Create a client-side file encryption tool using HTML5, CSS3, and JavaScript with the Web Crypto API. Build a drag-and-drop interface for file selection with progress indicators. Implement AES-256-GCM encryption with secure key derivation from passwords (PBKDF2). Add support for encrypting multiple files simultaneously with batch processing. Include password strength enforcement with entropy calculation. Generate downloadable encrypted files with custom file extension. Create a decryption interfa...",
     "forDevs": false,
     "type": "TEXT",
     "contributor": "f"
@@ -25039,22 +25053,22 @@
     "contributor": "f"
   },
   {
+    "act": "Code Snippet Manager",
+    "prompt": "Build a developer-focused code snippet manager using HTML5, CSS3, and JavaScript. Create a clean IDE-like interface with syntax highlighting for 30+ programming languages. Implement a tagging and categorization system for organizing snippets. Add a powerful search function with support for regex and filtering by language/tags. Include code editing with line numbers, indentation guides, and bracket matching. Support public/private visibility settings for each snippet. Implement export/import func...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Interactive Quiz",
+    "prompt": "Develop a comprehensive interactive quiz application with HTML5, CSS3 and JavaScript. Create an engaging UI with smooth transitions between questions. Support multiple question types including multiple choice, true/false, matching, and short answer with automatic grading. Implement configurable timers per question with visual countdown. Add detailed score tracking with points based on difficulty and response time. Show a dynamic progress bar indicating completion percentage. Include a review mod...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
     "act": "Health Metrics Calculator",
     "prompt": "Build a comprehensive health metrics calculator with HTML5, CSS3 and JavaScript based on medical standards. Create a clean, accessible interface with step-by-step input forms. Implement accurate BMI calculation with visual classification scale and health risk assessment. Add body fat percentage calculator using multiple methods (Navy, Jackson-Pollock, BIA simulation). Calculate ideal weight ranges using multiple formulas (Hamwi, Devine, Robinson, Miller). Implement detailed calorie needs calcula...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Image Editor",
-    "prompt": "Develop a web-based image editor using HTML5 Canvas, CSS3, and JavaScript. Create a professional interface with tool panels and preview area. Implement basic adjustments including brightness, contrast, saturation, and sharpness. Add filters with customizable parameters and previews. Include cropping and resizing with aspect ratio controls. Implement text overlay with font selection and styling. Add shape drawing tools with fill and stroke options. Include layer management with blending modes. Su...",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Todo List",
-    "prompt": "Create a responsive todo app with HTML5, CSS3 and vanilla JavaScript. The app should have a modern, clean UI using CSS Grid/Flexbox with intuitive controls. Implement full CRUD functionality (add/edit/delete/complete tasks) with smooth animations. Include task categorization with color-coding and priority levels (low/medium/high). Add due dates with a date-picker component and reminder notifications. Use localStorage for data persistence between sessions. Implement search functionality with filt...",
     "forDevs": false,
     "type": "TEXT",
     "contributor": "f"
@@ -25067,8 +25081,183 @@
     "contributor": "f"
   },
   {
-    "act": "Enterprise Sponsorship",
-    "prompt": "Design enterprise-level sponsorship tiers ($500, $1000, $5000) with benefits like priority support, custom features, and brand visibility for my [project].",
+    "act": "3D Space Explorer",
+    "prompt": "Build an immersive 3D space exploration game using Three.js and JavaScript. Create a vast universe with procedurally generated planets, stars, and nebulae. Implement realistic spacecraft controls with Newtonian physics. Add detailed planet surfaces with terrain generation and atmospheric effects. Create space stations and outposts for trading and missions. Implement resource collection and cargo management systems. Add alien species with unique behaviors and interactions. Create wormhole travel ...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "3D FPS Game",
+    "prompt": "Develop a first-person shooter game using Three.js and JavaScript. Create detailed weapon models with realistic animations and effects. Implement precise hit detection and damage systems. Design multiple game levels with various environments and objectives. Add AI enemies with pathfinding and combat behaviors. Create particle effects for muzzle flashes, impacts, and explosions. Implement multiplayer mode with team-based objectives. Include weapon pickup and inventory system. Add sound effects fo...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "HTTP Benchmarking Tool CLI",
+    "prompt": "Create a high-performance HTTP benchmarking tool in Go. Implement concurrent request generation with configurable thread count. Add detailed statistics including latency, throughput, and error rates. Include support for HTTP/1.1, HTTP/2, and HTTP/3. Implement custom header and cookie management. Add request templating for dynamic content. Include response validation with regex and status code checking. Implement TLS configuration with certificate validation options. Add load profile configuratio...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "3D Racing Game",
+    "prompt": "Create an exciting 3D racing game using Three.js and JavaScript. Implement realistic vehicle physics with suspension, tire friction, and aerodynamics. Create detailed car models with customizable paint and upgrades. Design multiple race tracks with varying terrain and obstacles. Add AI opponents with different difficulty levels and racing behaviors. Implement a split-screen multiplayer mode for local racing. Include a comprehensive HUD showing speed, lap times, position, and minimap. Create part...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "File System Indexer CLI",
+    "prompt": "Build a high-performance file system indexer and search tool in Go. Implement recursive directory traversal with configurable depth. Add file metadata extraction including size, dates, and permissions. Include content indexing with optional full-text search. Implement advanced query syntax with boolean operators and wildcards. Add incremental indexing for performance. Include export functionality in JSON and CSV formats. Implement search result highlighting. Add duplicate file detection using ch...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Multiplayer 3D Plane Game",
+    "prompt": "Create an immersive multiplayer airplane combat game using Three.js, HTML5, CSS3, and JavaScript with WebSocket for real-time networking. Implement a detailed 3D airplane model with realistic flight physics including pitch, yaw, roll, and throttle control. Add smooth camera controls that follow the player's plane with configurable views (cockpit, chase, orbital). Create a skybox environment with dynamic time of day and weather effects. Implement multiplayer functionality using WebSocket for real...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Memory Profiler CLI",
+    "prompt": "Develop a memory profiling tool in C for analyzing process memory usage. Implement process attachment with minimal performance impact. Add heap analysis with allocation tracking. Include memory leak detection with stack traces. Implement memory usage visualization with detailed statistics. Add custom allocator hooking for detailed tracking. Include report generation in multiple formats. Implement filtering options for noise reduction. Add comparison functionality between snapshots. Include comma...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Weather Dashboard",
+    "prompt": "Build a comprehensive weather dashboard using HTML5, CSS3, JavaScript and the OpenWeatherMap API. Create a visually appealing interface showing current weather conditions with appropriate icons and background changes based on weather/time of day. Display a detailed 5-day forecast with expandable hourly breakdown for each day. Implement location search with autocomplete and history, supporting both city names and coordinates. Add geolocation support to automatically detect user's location. Includ...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Memory Card Game",
+    "prompt": "Develop a memory matching card game using HTML5, CSS3, and JavaScript. Create visually appealing card designs with flip animations. Implement difficulty levels with varying grid sizes and card counts. Add timer and move counter for scoring. Include sound effects for card flips and matches. Implement leaderboard with score persistence. Add theme selection with different card designs. Include multiplayer mode for competitive play. Create responsive layout that adapts to screen size. Add accessibil...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Typing Speed Test",
+    "prompt": "Build an interactive typing speed test using HTML5, CSS3, and JavaScript. Create a clean interface with text display and input area. Implement WPM and accuracy calculation in real-time. Add difficulty levels with appropriate text selection. Include error highlighting and correction tracking. Implement test history with performance graphs. Add custom test creation with text import. Include virtual keyboard display showing keypresses. Support multiple languages and keyboard layouts. Create a respo...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Drawing App",
+    "prompt": "Create an interactive drawing application using HTML5 Canvas, CSS3, and JavaScript. Build a clean interface with intuitive tool selection. Implement multiple drawing tools including brush, pencil, shapes, text, and eraser. Add color selection with recent colors, color picker, and palettes. Include layer support with opacity and blend mode options. Implement undo/redo functionality with history states. Add image import and export in multiple formats (PNG, JPG, SVG). Support canvas resizing and ro...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "URL Shortener",
+    "prompt": "Build a URL shortening service frontend using HTML5, CSS3, JavaScript and a backend API. Create a clean interface with prominent input field. Implement URL validation and sanitization. Add QR code generation for shortened URLs. Include click tracking and analytics dashboard. Support custom alias creation for URLs. Implement expiration date setting for links. Add password protection option for sensitive URLs. Include copy-to-clipboard functionality with confirmation. Create a responsive design fo...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Chess Game",
+    "prompt": "Develop a feature-rich chess game using HTML5, CSS3, and JavaScript. Create a realistic chessboard with proper piece rendering. Implement standard chess rules with move validation. Add move highlighting and piece movement animation. Include game clock with multiple time control options. Implement notation recording with PGN export. Add game analysis with move evaluation. Include AI opponent with adjustable difficulty levels. Support online play with WebRTC or WebSocket. Add opening book and comm...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Sudoku Game",
+    "prompt": "Create an interactive Sudoku game using HTML5, CSS3, and JavaScript. Build a clean, accessible game board with intuitive controls. Implement difficulty levels with appropriate puzzle generation algorithms. Add hint system with multiple levels of assistance. Include note-taking functionality for candidate numbers. Implement timer with pause and resume. Add error checking with optional immediate feedback. Include game saving and loading with multiple slots. Create statistics tracking for wins, tim...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Todo List",
+    "prompt": "Create a responsive todo app with HTML5, CSS3 and vanilla JavaScript. The app should have a modern, clean UI using CSS Grid/Flexbox with intuitive controls. Implement full CRUD functionality (add/edit/delete/complete tasks) with smooth animations. Include task categorization with color-coding and priority levels (low/medium/high). Add due dates with a date-picker component and reminder notifications. Use localStorage for data persistence between sessions. Implement search functionality with filt...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Text Analyzer Tool",
+    "prompt": "Build a comprehensive text analysis tool using HTML5, CSS3, and JavaScript. Create a clean interface with text input area and results dashboard. Implement word count, character count, and reading time estimation. Add readability scoring using multiple algorithms (Flesch-Kincaid, SMOG, Coleman-Liau). Include keyword density analysis with visualization. Implement sentiment analysis with emotional tone detection. Add grammar and spelling checking with suggestions. Include text comparison functional...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Scientific Calculator",
+    "prompt": "Create a comprehensive scientific calculator with HTML5, CSS3 and JavaScript that mimics professional calculators. Implement all basic arithmetic operations with proper order of operations. Include advanced scientific functions (trigonometric, logarithmic, exponential, statistical) with degree/radian toggle. Add memory operations (M+, M-, MR, MC) with visual indicators. Maintain a scrollable calculation history log that can be cleared or saved. Implement full keyboard support with appropriate ke...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Image Editor",
+    "prompt": "Develop a web-based image editor using HTML5 Canvas, CSS3, and JavaScript. Create a professional interface with tool panels and preview area. Implement basic adjustments including brightness, contrast, saturation, and sharpness. Add filters with customizable parameters and previews. Include cropping and resizing with aspect ratio controls. Implement text overlay with font selection and styling. Add shape drawing tools with fill and stroke options. Include layer management with blending modes. Su...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Habit Tracker",
+    "prompt": "Create a habit tracking application using HTML5, CSS3, and JavaScript. Build a clean interface showing daily, weekly, and monthly views. Implement habit creation with frequency, reminders, and goals. Add streak tracking with visual indicators and milestone celebrations. Include detailed statistics and progress graphs. Support habit categories and tags for organization. Implement calendar integration for scheduling. Add data visualization showing patterns and trends. Create a responsive design fo...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Flashcard Study System",
+    "prompt": "Develop a comprehensive flashcard study system using HTML5, CSS3, and JavaScript. Create an intuitive interface for card creation and review. Implement spaced repetition algorithm for optimized learning. Add support for text, images, and audio on cards. Include card categorization with decks and tags. Implement study sessions with performance tracking. Add self-assessment with confidence levels. Create statistics dashboard showing learning progress. Support import/export of card decks in standar...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Kanban Board",
+    "prompt": "Build a Kanban project management board using HTML5, CSS3, and JavaScript. Create a flexible board layout with customizable columns (To Do, In Progress, Done, etc.). Implement drag-and-drop card movement between columns with smooth animations. Add card creation with rich text formatting, labels, due dates, and priority levels. Include user assignment with avatars and filtering by assignee. Implement card comments and activity history. Add board customization with column reordering and color them...",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Creative Perks",
+    "prompt": "Suggest creative perks or acknowledgments for sponsors to foster a sense of belonging and appreciation.",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Future Vision",
+    "prompt": "Write a compelling vision statement about where I see [project/work] going in the next 2-3 years and how sponsors can be part of that journey.",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Impact Metrics",
+    "prompt": "Create a compelling data-driven section showing the impact of [project name]: downloads, users helped, issues resolved, and community growth statistics.",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Create Project Spotlight",
+    "prompt": "Draft a brief 'Project Spotlight' section for my Sponsors page, showcasing the goals, achievements, and roadmap of [project name].",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Recognize Sponsors",
+    "prompt": "List ways I can recognize or involve sponsors in my project's community (e.g., special Discord roles, early feature access, private Q&A sessions).",
     "forDevs": false,
     "type": "TEXT",
     "contributor": "f"
@@ -25081,8 +25270,29 @@
     "contributor": "f"
   },
   {
+    "act": "Sponsor Hall of Fame",
+    "prompt": "Design a 'Sponsor Hall of Fame' section for my README and Sponsors page that creatively showcases and thanks all contributors at different tiers.",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Show Direct Impact",
+    "prompt": "Write a paragraph that shows sponsors the direct impact their funding will have on my projects and the wider community.",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
     "act": "Monthly Updates",
     "prompt": "Create a template for monthly sponsor updates that includes progress, challenges, wins, and upcoming features for [project].",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Explain Funding Impact",
+    "prompt": "Create a section for my Sponsors page that explains how funding will help me dedicate more time to [project/topics], support new contributors, and ensure the sustainability of my open source work.",
     "forDevs": false,
     "type": "TEXT",
     "contributor": "f"
@@ -25095,8 +25305,50 @@
     "contributor": "f"
   },
   {
-    "act": "Show Direct Impact",
-    "prompt": "Write a paragraph that shows sponsors the direct impact their funding will have on my projects and the wider community.",
+    "act": "Create a Professional Bio",
+    "prompt": "Write a GitHub Sponsors bio for my profile that highlights my experience in [your field], the impact of my open source work, and my commitment to community growth.",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Showcase Top Repositories",
+    "prompt": "Summarize my top three repositories ([repo1], [repo2], [repo3]) in a way that inspires potential sponsors to support my work.",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Suggest Pricing Tiers",
+    "prompt": "Suggest ideas for pricing tiers on GitHub Sponsors, including unique benefits at each level for individuals and companies.",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Student Tier",
+    "prompt": "Create a special $1-2 student sponsorship tier with meaningful benefits that acknowledges their support while respecting their budget.",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Time Commitment",
+    "prompt": "Explain how sponsorship would allow me to dedicate [X hours/days] per week/month to open source, comparing current volunteer time vs. potential sponsored time.",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Enterprise Sponsorship",
+    "prompt": "Design enterprise-level sponsorship tiers ($500, $1000, $5000) with benefits like priority support, custom features, and brand visibility for my [project].",
+    "forDevs": false,
+    "type": "TEXT",
+    "contributor": "f"
+  },
+  {
+    "act": "Tell Your Story",
+    "prompt": "Write a personal story about why I started contributing to open source, what drives me, and how sponsorship helps me continue this journey in [field/technology].",
     "forDevs": false,
     "type": "TEXT",
     "contributor": "f"
@@ -25111,97 +25363,6 @@
   {
     "act": "Write Tier Descriptions",
     "prompt": "Write descriptions for three GitHub Sponsors tiers ($5, $25, $100) that offer increasing value and recognition to supporters.",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Create Project Spotlight",
-    "prompt": "Draft a brief 'Project Spotlight' section for my Sponsors page, showcasing the goals, achievements, and roadmap of [project name].",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Impact Metrics",
-    "prompt": "Create a compelling data-driven section showing the impact of [project name]: downloads, users helped, issues resolved, and community growth statistics.",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Recognize Sponsors",
-    "prompt": "List ways I can recognize or involve sponsors in my project's community (e.g., special Discord roles, early feature access, private Q&A sessions).",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Creative Perks",
-    "prompt": "Suggest creative perks or acknowledgments for sponsors to foster a sense of belonging and appreciation.",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Sponsor Hall of Fame",
-    "prompt": "Design a 'Sponsor Hall of Fame' section for my README and Sponsors page that creatively showcases and thanks all contributors at different tiers.",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Showcase Top Repositories",
-    "prompt": "Summarize my top three repositories ([repo1], [repo2], [repo3]) in a way that inspires potential sponsors to support my work.",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Future Vision",
-    "prompt": "Write a compelling vision statement about where I see [project/work] going in the next 2-3 years and how sponsors can be part of that journey.",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Explain Funding Impact",
-    "prompt": "Create a section for my Sponsors page that explains how funding will help me dedicate more time to [project/topics], support new contributors, and ensure the sustainability of my open source work.",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Suggest Pricing Tiers",
-    "prompt": "Suggest ideas for pricing tiers on GitHub Sponsors, including unique benefits at each level for individuals and companies.",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Time Commitment",
-    "prompt": "Explain how sponsorship would allow me to dedicate [X hours/days] per week/month to open source, comparing current volunteer time vs. potential sponsored time.",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Tell Your Story",
-    "prompt": "Write a personal story about why I started contributing to open source, what drives me, and how sponsorship helps me continue this journey in [field/technology].",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Student Tier",
-    "prompt": "Create a special $1-2 student sponsorship tier with meaningful benefits that acknowledges their support while respecting their budget.",
-    "forDevs": false,
-    "type": "TEXT",
-    "contributor": "f"
-  },
-  {
-    "act": "Create a Professional Bio",
-    "prompt": "Write a GitHub Sponsors bio for my profile that highlights my experience in [your field], the impact of my open source work, and my commitment to community growth.",
     "forDevs": false,
     "type": "TEXT",
     "contributor": "f"
