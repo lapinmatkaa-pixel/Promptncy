@@ -212,13 +212,30 @@
     .badge.type-IMAGE { background: #dcfce7; color: #15803d; }
     .badge.type-SYSTEM { background: #fee2e2; color: #b91c1c; }
     .badge.type-OPTIMIZER { background: #e0f2fe; color: #0369a1; }
+    .badge.type-SUNO { background: #fce7f3; color: #be185d; }
+    .badge.sub { background: var(--accent-soft); color: var(--accent); }
     .badge.dev { background: #fef3c7; color: #b45309; }
     [data-theme="dark"] .badge.type-TEXT { background: #172554; color: #93c5fd; }
     [data-theme="dark"] .badge.type-STRUCTURED { background: #2e1065; color: #c4b5fd; }
     [data-theme="dark"] .badge.type-IMAGE { background: #052e16; color: #86efac; }
     [data-theme="dark"] .badge.type-SYSTEM { background: #450a0a; color: #fca5a5; }
     [data-theme="dark"] .badge.type-OPTIMIZER { background: #082f49; color: #7dd3fc; }
+    [data-theme="dark"] .badge.type-SUNO { background: #500724; color: #f9a8d4; }
     [data-theme="dark"] .badge.dev { background: #451a03; color: #fcd34d; }
+
+    .desc {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .detail-line {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .detail-line strong { color: var(--text); font-weight: 600; }
+    .desc:empty, .detail-line:empty { display: none; }
 
     .contributor::before { content: "@"; }
     .len { margin-left: auto; }
@@ -299,6 +316,10 @@
       <option value="IMAGE">IMAGE</option>
       <option value="SYSTEM">SYSTEM</option>
       <option value="OPTIMIZER">OPTIMIZER</option>
+      <option value="SUNO">SUNO (Müzik)</option>
+    </select>
+    <select id="subFilter" aria-label="Alt kategori filtresi" disabled>
+      <option value="all">Alt kategori: tümü</option>
     </select>
     <button id="favFilter" class="btn fav-filter" type="button" aria-pressed="false">★ Sadece Favoriler (<span id="favCount" class="fav-count">0</span>)</button>
     <button id="clearBtn" class="btn" type="button">Temizle</button>
@@ -332,10 +353,14 @@
       </div>
       <div class="meta">
         <span class="badge type"></span>
+        <span class="badge sub" hidden></span>
         <span class="badge dev">Geliştirici</span>
         <span class="contributor"></span>
         <span class="len"></span>
       </div>
+      <p class="desc"></p>
+      <p class="detail-line tags"></p>
+      <p class="detail-line exclude"></p>
       <pre class="prompt collapsed"></pre>
       <div class="card-actions">
         <button class="toggle" type="button" aria-expanded="false" hidden>Devamını göster</button>
@@ -361,6 +386,7 @@
         query: "",
         forDevs: "all",
         type: "all",
+        sub: "all",
         onlyFavs: false,
       };
 
@@ -368,6 +394,7 @@
         search: document.getElementById("search"),
         forDevs: document.getElementById("forDevsFilter"),
         type: document.getElementById("typeFilter"),
+        sub: document.getElementById("subFilter"),
         clear: document.getElementById("clearBtn"),
         favFilter: document.getElementById("favFilter"),
         favCount: document.getElementById("favCount"),
@@ -490,6 +517,33 @@
         var typeBadge = node.querySelector(".badge.type");
         typeBadge.textContent = p.type || "?";
         typeBadge.classList.add("type-" + (p.type || "UNKNOWN"));
+
+        var subBadge = node.querySelector(".badge.sub");
+        if (p.subcategory) {
+          subBadge.textContent = p.subcategory;
+          subBadge.hidden = false;
+        } else {
+          subBadge.hidden = true;
+        }
+
+        var descEl = node.querySelector(".desc");
+        descEl.textContent = p.description || "";
+
+        var tagsEl = node.querySelector(".detail-line.tags");
+        if (p.tags && p.tags.length) {
+          var tagStrong = document.createElement("strong");
+          tagStrong.textContent = "Etiketler: ";
+          tagsEl.appendChild(tagStrong);
+          tagsEl.appendChild(document.createTextNode(p.tags.join(", ")));
+        }
+
+        var excludeEl = node.querySelector(".detail-line.exclude");
+        if (p.exclude) {
+          var exStrong = document.createElement("strong");
+          exStrong.textContent = "Hariç tut: ";
+          excludeEl.appendChild(exStrong);
+          excludeEl.appendChild(document.createTextNode(p.exclude));
+        }
 
         if (!p.forDevs) {
           node.querySelector(".badge.dev").hidden = true;
@@ -642,6 +696,7 @@
           if (state.onlyFavs && !favs[p._id]) return false;
           if (devFilter !== "all" && String(p.forDevs) !== devFilter) return false;
           if (typeFilter !== "all" && p.type !== typeFilter) return false;
+          if (state.sub !== "all" && p.subcategory !== state.sub) return false;
           if (q && p._search.indexOf(q) === -1) return false;
           return true;
         });
@@ -664,17 +719,93 @@
       function normalizeItem(item) {
         if (!item || typeof item !== "object") return null;
         if (typeof item.act !== "string" || typeof item.prompt !== "string") return null;
+        var tags = [];
+        if (Array.isArray(item.tags)) {
+          for (var t = 0; t < item.tags.length; t++) {
+            if (typeof item.tags[t] === "string" && item.tags[t].trim()) tags.push(item.tags[t].trim());
+          }
+        }
         var p = {
           act: item.act.trim(),
           prompt: item.prompt,
           forDevs: item.forDevs === true || item.forDevs === "true",
           type: String(item.type || "").trim().toUpperCase(),
           contributor: typeof item.contributor === "string" ? item.contributor.trim() : "",
+          description: typeof item.description === "string" ? item.description.trim() : "",
+          tags: tags,
+          exclude: typeof item.exclude === "string" ? item.exclude.trim() : "",
+          subcategory: typeof item.subcategory === "string" ? item.subcategory.trim() : "",
         };
         if (!p.act || !p.prompt) return null;
-        p._search = (p.act + "\n" + p.contributor + "\n" + p.prompt).toLowerCase();
-        p._id = hashStr(p.act + "\u0001" + p.contributor + "\u0001" + p.prompt) + ":" + p.prompt.length;
+        var searchParts = [p.act, p.contributor, p.prompt, p.description, p.tags.join(" "), p.exclude, p.subcategory];
+        p._search = searchParts.join("\n").toLowerCase();
+        var customId = typeof item.id === "string" ? item.id.trim() : "";
+        p._id = customId || (hashStr(p.act + "\u0001" + p.contributor + "\u0001" + p.prompt) + ":" + p.prompt.length);
         return p;
+      }
+
+      function populateSubcategories() {
+        if (!els.sub) return;
+        var seen = {};
+        var list = [];
+        for (var i = 0; i < state.all.length; i++) {
+          var s = state.all[i].subcategory;
+          if (s && !seen[s]) {
+            seen[s] = true;
+            list.push(s);
+          }
+        }
+        list.sort(function (a, b) { return a.localeCompare(b, "tr"); });
+        els.sub.replaceChildren();
+        var allOpt = document.createElement("option");
+        allOpt.value = "all";
+        allOpt.textContent = "Alt kategori: tümü";
+        els.sub.appendChild(allOpt);
+        for (var j = 0; j < list.length; j++) {
+          var opt = document.createElement("option");
+          opt.value = list[j];
+          opt.textContent = list[j];
+          els.sub.appendChild(opt);
+        }
+        els.sub.value = "all";
+        state.sub = "all";
+        els.sub.disabled = list.length === 0;
+      }
+
+      function convertArchive(archive) {
+        if (!archive || !Array.isArray(archive.promptlar)) return [];
+        var kats = Array.isArray(archive.kategoriler) ? archive.kategoriler : [];
+        var out = [];
+        for (var i = 0; i < archive.promptlar.length; i++) {
+          var it = archive.promptlar[i];
+          if (!it || typeof it !== "object") continue;
+          var title = typeof it.b === "string" ? it.b.trim() : "";
+          var prompt = typeof it.p === "string" ? it.p : "";
+          if (!title || !prompt.trim()) continue;
+          var tags = [];
+          if (Array.isArray(it.e)) {
+            for (var t = 0; t < it.e.length; t++) {
+              if (typeof it.e[t] === "string" && it.e[t].trim()) tags.push(it.e[t].trim());
+            }
+          }
+          var cat = kats[it.k];
+          var num = typeof it.i === "number" ? it.i : (i + 1);
+          var idNum = String(num);
+          while (idNum.length < 4) idNum = "0" + idNum;
+          out.push({
+            id: "suno_" + idNum,
+            act: title,
+            description: typeof it.a === "string" ? it.a.trim() : "",
+            prompt: prompt,
+            tags: tags,
+            exclude: typeof it.n === "string" ? it.n.trim() : "",
+            subcategory: cat && typeof cat.ad === "string" ? cat.ad : "Diğer",
+            forDevs: false,
+            type: "SUNO",
+            contributor: "Suno",
+          });
+        }
+        return out;
       }
 
       function loadData(items, source) {
@@ -696,6 +827,7 @@
           setStatus("Veri dosyasında geçerli prompt yok.", true);
           return;
         }
+        populateSubcategories();
         setStatus(source === "file" ? "Dosya yüklendi." : "");
         applyFilters();
       }
@@ -730,11 +862,15 @@
         var rulesPromise = fetchJson("./system-rules.json").catch(function () {
           return [];
         });
-        Promise.all([basePromise, rulesPromise])
+        var archivePromise = fetchJson("./prompt_archive.json").catch(function () {
+          return null;
+        });
+        Promise.all([basePromise, rulesPromise, archivePromise])
           .then(function (results) {
             var base = results[0];
             var rules = Array.isArray(results[1]) ? results[1] : [];
-            var merged = rules.concat(Array.isArray(base) ? base : []);
+            var music = convertArchive(results[2]);
+            var merged = rules.concat(Array.isArray(base) ? base : []).concat(music);
             loadData(merged, "fetch");
           })
           .catch(function (err) {
@@ -765,6 +901,11 @@
         applyFilters();
       });
 
+      els.sub.addEventListener("change", function () {
+        state.sub = els.sub.value;
+        applyFilters();
+      });
+
       function syncFavFilter() {
         els.favFilter.setAttribute("aria-pressed", String(state.onlyFavs));
         els.favFilter.classList.toggle("active", state.onlyFavs);
@@ -780,9 +921,11 @@
         els.search.value = "";
         els.forDevs.value = "all";
         els.type.value = "all";
+        els.sub.value = "all";
         state.query = "";
         state.forDevs = "all";
         state.type = "all";
+        state.sub = "all";
         state.onlyFavs = false;
         syncFavFilter();
         applyFilters();
