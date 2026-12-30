@@ -213,6 +213,7 @@
     .badge.type-SYSTEM { background: #fee2e2; color: #b91c1c; }
     .badge.type-OPTIMIZER { background: #e0f2fe; color: #0369a1; }
     .badge.type-SUNO { background: #fce7f3; color: #be185d; }
+    .badge.type-HAZIR { background: #ffedd5; color: #c2410c; }
     .badge.sub { background: var(--accent-soft); color: var(--accent); }
     .badge.dev { background: #fef3c7; color: #b45309; }
     [data-theme="dark"] .badge.type-TEXT { background: #172554; color: #93c5fd; }
@@ -221,6 +222,7 @@
     [data-theme="dark"] .badge.type-SYSTEM { background: #450a0a; color: #fca5a5; }
     [data-theme="dark"] .badge.type-OPTIMIZER { background: #082f49; color: #7dd3fc; }
     [data-theme="dark"] .badge.type-SUNO { background: #500724; color: #f9a8d4; }
+    [data-theme="dark"] .badge.type-HAZIR { background: #431407; color: #fdba74; }
     [data-theme="dark"] .badge.dev { background: #451a03; color: #fcd34d; }
 
     .desc {
@@ -317,6 +319,7 @@
       <option value="SYSTEM">SYSTEM</option>
       <option value="OPTIMIZER">OPTIMIZER</option>
       <option value="SUNO">SUNO (Müzik)</option>
+      <option value="HAZIR">HAZIR (HazirPromptlar)</option>
     </select>
     <select id="subFilter" aria-label="Alt kategori filtresi" disabled>
       <option value="all">Alt kategori: tümü</option>
@@ -735,20 +738,23 @@
           tags: tags,
           exclude: typeof item.exclude === "string" ? item.exclude.trim() : "",
           subcategory: typeof item.subcategory === "string" ? item.subcategory.trim() : "",
+          category: typeof item.category === "string" ? item.category.trim() : "",
         };
+        if (!p.subcategory && p.category) p.subcategory = p.category;
         if (!p.act || !p.prompt) return null;
-        var searchParts = [p.act, p.contributor, p.prompt, p.description, p.tags.join(" "), p.exclude, p.subcategory];
+        var searchParts = [p.act, p.contributor, p.prompt, p.description, p.tags.join(" "), p.exclude, p.subcategory, p.category];
         p._search = searchParts.join("\n").toLowerCase();
         var customId = typeof item.id === "string" ? item.id.trim() : "";
         p._id = customId || (hashStr(p.act + "\u0001" + p.contributor + "\u0001" + p.prompt) + ":" + p.prompt.length);
         return p;
       }
 
-      function populateSubcategories() {
+      function populateSubcategories(typeFilter) {
         if (!els.sub) return;
         var seen = {};
         var list = [];
         for (var i = 0; i < state.all.length; i++) {
+          if (typeFilter && typeFilter !== "all" && state.all[i].type !== typeFilter) continue;
           var s = state.all[i].subcategory;
           if (s && !seen[s]) {
             seen[s] = true;
@@ -865,12 +871,16 @@
         var archivePromise = fetchJson("./prompt_archive.json").catch(function () {
           return null;
         });
-        Promise.all([basePromise, rulesPromise, archivePromise])
+        var hazirPromise = fetchJson("./hp_prompts.json").catch(function () {
+          return [];
+        });
+        Promise.all([basePromise, rulesPromise, archivePromise, hazirPromise])
           .then(function (results) {
             var base = results[0];
             var rules = Array.isArray(results[1]) ? results[1] : [];
             var music = convertArchive(results[2]);
-            var merged = rules.concat(Array.isArray(base) ? base : []).concat(music);
+            var hazir = Array.isArray(results[3]) ? results[3] : [];
+            var merged = rules.concat(Array.isArray(base) ? base : []).concat(music).concat(hazir);
             loadData(merged, "fetch");
           })
           .catch(function (err) {
@@ -898,6 +908,7 @@
 
       els.type.addEventListener("change", function () {
         state.type = els.type.value;
+        populateSubcategories(state.type);
         applyFilters();
       });
 
@@ -927,6 +938,7 @@
         state.type = "all";
         state.sub = "all";
         state.onlyFavs = false;
+        populateSubcategories("all");
         syncFavFilter();
         applyFilters();
         els.search.focus();
