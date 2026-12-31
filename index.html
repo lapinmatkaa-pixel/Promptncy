@@ -877,14 +877,18 @@
         var systemPromise = fetchJson("./chatgpt_system_prompts.json").catch(function () {
           return [];
         });
-        Promise.all([basePromise, rulesPromise, archivePromise, hazirPromise, systemPromise])
+        var pmPromise = fetchJson("./pm_prompts.json").catch(function () {
+          return [];
+        });
+        Promise.all([basePromise, rulesPromise, archivePromise, hazirPromise, systemPromise, pmPromise])
           .then(function (results) {
             var base = results[0];
             var rules = Array.isArray(results[1]) ? results[1] : [];
             var music = convertArchive(results[2]);
             var hazir = Array.isArray(results[3]) ? results[3] : [];
             var system = Array.isArray(results[4]) ? results[4] : [];
-            var merged = rules.concat(Array.isArray(base) ? base : []).concat(music).concat(hazir).concat(system);
+            var pm = Array.isArray(results[5]) ? results[5] : [];
+            var merged = rules.concat(Array.isArray(base) ? base : []).concat(music).concat(hazir).concat(system).concat(pm);
             loadData(merged, "fetch");
           })
           .catch(function (err) {
