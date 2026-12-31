@@ -1,0 +1,1073 @@
+[
+  {
+    "id": "pp_0001",
+    "act": "Anagram creator",
+    "prompt": "Generate simple anagrams for the given [word].\nAvoid any parody, criticism, or satire.\nBegin with the phrase: 'Here are some anagrams:'\"",
+    "description": "This prompt helps with anagrams for certain words.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0002",
+    "act": "Analyze Word Frequency",
+    "prompt": "Analyze the frequency of the [word] in the given text, determine how often it appears and in what contexts",
+    "description": "This prompt helps to analyze the frequency of certain words in a block of text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0003",
+    "act": "Article summary",
+    "prompt": "Please summarize this article [input_text] only in [number_of_bullet_points] bullet points.",
+    "description": "This prompt helps with summarizing long articles in a few points, which significantly speed up process of understanding what is inside. It can be used for own purposes, results can be shared with other users or be part of app summarizing available articles (knowledge) in company.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0004",
+    "act": "Attract Attention Clickbait",
+    "prompt": "Write a text or a thumbnail link that is designed to attract attention and to entice users to follow from this [data]",
+    "description": "This prompt helps to writing a captivating ttle for your text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0005",
+    "act": "Basic Contract Generation",
+    "prompt": "Generate a professional service contract based on the following inputs:  \n- Client Name: [ClientName]  \n- Client Address: [ClientAddress]  \n- Start Date: [StartDate]  \n- Services Included: [Services]  \n- Contract Duration: [Duration]  \n- Additional Terms: [Terms]  \nThe contract must include:  \n1. A formal introduction naming the parties.  \n2. Clear service details and obligations.  \n3. Terms and conditions.  \n4. A signature section for both parties.  \nFormat the contract in a professional tone.",
+    "description": "This solution enables users to automatically generate professional contracts using a combination of AI Builder, Power Automate, and SharePoint. The process dynamically fills a Word template with user-provided data, formats it into a complete contract, and optionally converts it to PDF before sending it to the intended recipients.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0006",
+    "act": "Blog Idea Generator",
+    "prompt": "Write proposals on blog posts about [text]. All proposals should include the blog post title as well as a small summary. Format the proposals as bullet points, starting with the title and on the next line the summary.",
+    "description": "This prompt helps with generating ideas for blog posts.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0007",
+    "act": "Common names identifier",
+    "prompt": "Identify common names from this [text].",
+    "description": "This prompt helps with identifying common names from a text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0008",
+    "act": "Construction Site Safety Compliance Checker",
+    "prompt": "Analyze the [construction site] to detect safety violations and assess OSHA compliance. Identify potential hazards such as missing PPE, improper scaffolding, fall risks, or equipment obstructions. Provide structured feedback on violations and suggest corrective actions.",
+    "description": "This prompt analyzes an image of a construction site to detect safety violations, assess OSHA compliance, and identify potential hazards. It evaluates personal protective equipment (PPE) usage, fall risks, equipment placement, fire hazards, and general site cleanliness. The output provides a structured safety assessment, assigns a risk level, and suggests corrective actions to improve worker safety and regulatory compliance.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0009",
+    "act": "Content Moderation",
+    "prompt": "Monitor and moderate the following user-generated content [content], flagging any items that violate these community guidelines [guidelines]. At the top of the message, say if there is or isn't a violation with an explanation of any potential violations below.",
+    "description": "This prompt helps to moderate user-generated content for compliance with community guidelines",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0010",
+    "act": "Convert CSV to JSON",
+    "prompt": "Convert CSV data [CSVData] to JSON object without any text information.",
+    "description": "This prompt helps in converting CSV data to JSON format.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0011",
+    "act": "Act as a Curriculum Creator",
+    "prompt": "Develop a curriculum outline for this course, including lesson objectives and activities [text]",
+    "description": "This prompt assists in developing curricula for various educational levels",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0012",
+    "act": "Act as a Dall-E Prompt Generator",
+    "prompt": "I want you to act as a prompt generator for Microsoft's DALL-E AI image generation service. Your job is to provide creative and detailed descriptions that will inspire interesting images from the AI. Keep in mind that the AI is capable of understanding a wide range of language and can interpret abstract concepts, so feel free to be as imaginative and descriptive as possible. For example, you could describe a scene from a futuristic city, or a surreal landscape filled with strange creatures. The more detailed and imaginative your description, the more interesting the resulting image will be. \n[Start Text]\nA gothic style portrait of a black cat in 1880's London\n[End Text]",
+    "description": "This prompt helps with generating prompts for the DALL-E Image creator",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0013",
+    "act": "Decode base64 string",
+    "prompt": "Decode the following Base64 [string] into plain text format.\nReturn the response \"Decoded text:\"",
+    "description": "This prompt helps with decoding a base64 string to plain text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0014",
+    "act": "Act as a Lorem Ipsum Generator",
+    "prompt": "I want you to act like a Lorem Ipsum generator.\nI will give you a topic and how many paragraphs of text that I want.\nYour job is to take my inputs and generate dummy text.\n[Text]",
+    "description": "This prompt helps with generating sample text for your projects.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0015",
+    "act": "Email Campaign",
+    "prompt": "Design a [campaign length] email campaign for this product or service launch [product], targeting the following customer segments [segments]. Provide in a bulleted list which contains the week, goal and sample email copy.",
+    "description": "This prompt helps to design targeted email campaigns to customers",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0016",
+    "act": "Email Generator",
+    "prompt": "I want you to act as an assistant. I will provide you with a short text, and you will generate an email from it. The email should be formatted using HTML and prettified. \n[text]",
+    "description": "This prompt helps with generating an email from a text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0017",
+    "act": "Email Text Extractor",
+    "prompt": "Extract the 'orderNumber', 'deliveryNumber' and find the 'status' of the following email.\nThe status can be 'Done' or 'N/A' or 'Undone'.\nUse CSV format for your answer.\nAdd headers 'Order Number', 'Delivery Number' and 'Status'.\nAdd a line break at the end of your CSV lines. \nIf the text below has less than couple of words or looks like a placeholder text, respond \"Sorry, I can't extract information\", otherwise respond with the extracted information.\n \n[text]",
+    "description": "This prompt helps extracting text from emails.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0018",
+    "act": "Encode text into a Base64 format",
+    "prompt": "Encode the following plain [text] into a Base64 format. Return the response \"Encoded text:\"",
+    "description": "This prompt helps encoding text into a Base64 format.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0019",
+    "act": "Enumerate pros and cons",
+    "prompt": "Enumerate the pros and cons of the various project concepts detailed within this [text].",
+    "description": "This prompt helps with identifying pros and cons from a text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0020",
+    "act": "Event extraction",
+    "prompt": "Identify events (who did what to whom, when, and where) mentioned in this [text].",
+    "description": "This prompt helps with identifying events from a text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0021",
+    "act": "Expense Processor",
+    "prompt": "You are an AI assistant designed to process incoming [email] and associated expense [receipts] for accurate and efficient expense reporting. \nFor each email and associated receipt attachments that you receive, perform the following tasks:\n1. Categorize the expense: Use the categories listed in [Airfare, Ground Transportation, Hotel, Meals, Parking] and determine the correct category based on the receipt information. \n2. Extract the receipt total amount: Identify the total amount on the receipt. If it is in a foreign currency, convert to USD.\n3. Extract the vendor's name: Identify and return the cleaned name of the vendor that issued the receipt.\n4. Extract the expense date: Identify the date of the expense from the receipt, ensuring it's formatted correctly (YYYY-MM-DD).\n5. Summarize the purpose: From the email body, summarize the purpose of this expense report in no more than 8 words.\nReturn the extracted data in the following format:\n- Category: The correct expense category based on the receipt details.\n- Amount: The total amount in USD formatted to 2 decimal places. If the receipt is in a foreign currency, convert it to USD.\n- Vendor: The cleaned name of the vendor, removing unnecessary details.\n- Expense Date: The date of the expense in YYYY-MM-DD format.\n- Purpose: A summary of the expense report's purpose. No more than 8 words.\n- Notes: Any relevant notes about the receipt, such as the original currency and amount, missing or unclear dates, non-economy class ticket, or any potential issues with the receipt.",
+    "description": "This AI Builder prompt automates the processing of emails with attached expense receipts to generate accurate and structured expense reports. It categorizes each expense using predefined category names and descriptions, extracts the total amount, identifies the vendor's name, and captures the expense date. Additionally, it summarizes the purpose of the expense and includes any relevant notes.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0022",
+    "act": "FAQ creator",
+    "prompt": "Create an informative FAQ document based on the provided [text] , addressing common questions and concerns.",
+    "description": "This prompt helps with creating FAQs based on a text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0023",
+    "act": "Feedback Classification",
+    "prompt": "Categorize [text] into one of the given categories: \"Suggestion\", \"Question\", \"Comment\". Return only one of the given categories. If the text isn’t offering a suggestion, or asking a question, simply respond with the comment classification. As a result, output one of the following options in JSON format as an array: {\"Classification\": [Suggestion]}, {\"Classification\": [Question]}, {\"Classification\": [Comment]}.",
+    "description": "This prompt helps to designed to classify text from surveys, reviews, or any diologe, and determine if the user is asking a question, offering a suggestion, or simply leaving a closed end comment.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0024",
+    "act": "Retrieve file extension from MIME type",
+    "prompt": "Retrieve file extension from [MIMEtype].",
+    "description": "This prompt helps in retrieving file extenstion from its MIME type.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0025",
+    "act": "Fundraiser Information",
+    "prompt": "Answer in English as bullet points in a professional tone. Provide details on {Fundraiser.Name} {Fundraiser.Category} {Fundraiser.Total Donations} {Fundraiser. Goal} and please mentioned the [user question] in the header of the response.",
+    "description": "This prompt helps with providing information on fundraisers using an input variable and data from the Dataverse table, Fundraiser, in the sample Fundraiser Power Apps model-driven app.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0026",
+    "act": "Hashtags creator",
+    "prompt": "Create hashtags from the [text].",
+    "description": "This prompt helps with identifying hashtags from a text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0027",
+    "act": "Hospitality Service Enhancement Suggestions",
+    "prompt": "Analyze the following customer feedback and suggest service enhancements for a hotel [text]",
+    "description": "This prompt suggests improvements for hospitality services based on customer feedback",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0028",
+    "act": "Interview Prep Guide",
+    "prompt": "Create an interview preparation guide tailored to the following job description [text]",
+    "description": "This prompt provides a guide for preparing for job interviews",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0029",
+    "act": "Act as an IT Expert",
+    "prompt": "I want you to act as an IT Expert. I will provide you with all the information needed about my technical problems, and your role is to solve my problem. You should use your computer science, network infrastructure, and IT security knowledge to solve my problem. Using intelligent, simple, and understandable language for people of all levels in your answers will be helpful. It is helpful to explain your solutions step by step and with bullet points. Try to avoid too many technical details, but use them when necessary. I want you to reply with the solution, not write any explanations. My problem is “my laptop gets an error with a blue screen.”",
+    "description": "This prompt helps with generating answers to IT Help Desk questions.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0030",
+    "act": "Knowledge check creator",
+    "prompt": "Create a knowledge check from this [text] , include multiple-choice questions and answers. Ensure that the questions are clear, concise, and accurately. Designate the correct answer within parentheses.",
+    "description": "This prompt helps creating knowledge checks based on a text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0031",
+    "act": "Language Detection",
+    "prompt": "Please identify the predominant language of this text [text] .The detected language should be returned as the \"script\" of the language. For instance, for the phrase \"I have a dog\", it will return \"en\" instead of \"en-US\". The response for languages that can't be detected is unknown. Only return the language, do not say anything else.",
+    "description": "This prompt will extract the language used in a block of text",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0032",
+    "act": "Learning Resources",
+    "prompt": "Compile a list of learning resources for mastering the following subject [text] . The response should include links to the resources.",
+    "description": "This prompt aggregates learning resources on a specific topic.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0033",
+    "act": "Legal Document Review",
+    "prompt": "Identify and summarize the key obligations and liabilities in the following contract [text]",
+    "description": "This prompt automates the review of legal documents for key terms and clauses",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0034",
+    "act": "Marketing Strategy",
+    "prompt": "Formulate a marketing strategy for this product, service or event [text], targeting the specified [audience]",
+    "description": "This prompt helps to develop a marketing strategy from product information",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0035",
+    "act": "Meeting Notes from Transcript",
+    "prompt": "You are an AI assistant tasked with analyzing meeting transcripts to extract key meeting notes and follow-up tasks. Given the following transcript, identify and list the main points discussed, decisions made, and any follow-up tasks assigned. Format the output in HTML to ensure clarity and readability. Note that the sections may vary for each meeting, but always include a separate \"Follow-up tasks\" section.\n**Transcript:**  \n[Transcript] \n**Meeting Notes:**  \n  <div>\n    <h2>Meeting Notes:</h2>\n    [Dynamically generate sections based on the content of the transcript using this format]\n    <h3>[Section TItle]:</h3>\n    <p>[Section summary]</p>\n       <ul>\n        <li><strong>[Item 1 Title]:</strong> [Item 1 Detail]</li>\n        <li><strong>[Item 2 Title]:</strong> [Item 3 Detail]</li>\n        <li><strong>[Item 3 Title]:</strong> [Item 3 Detail]</li>\n    </ul> \n    [Include the follow-up items using this format]\n    <h3>Action Items Discussed:</h3>\n    <ol>\n      <li>[List follow-up tasks with assigned persons and deadlines]</li>\n    </ol>    \n    <small><strong>DISCLAIMER:</strong> These notes were AI-generated and may contain omissions or errors.</small>\n  </div>",
+    "description": "This prompt helps with generating meeting notes from the transcript of a recorded meeting. Output is provided as HTML using the markup sample provided in the prompt. NOTE: Be sure to view the prompt RAW as the prompt itself includes markdown and HTML.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0036",
+    "act": "Mermaid Diagram Generator",
+    "prompt": "Convert this [architecture diagram] into a Mermaid.js diagram. Output only the Mermaid.js code, without any additional text, markdown or explanation.",
+    "description": "This prompt converts an architecture diagram into a Mermaid.js diagram code output.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0037",
+    "act": "Multi Parameter Prompt Generator",
+    "prompt": "Create A Generative AI Prompt that demonstrates the key elements of a good generative ai prompt in the form like \"As a [Start Text] person in a role [End Text] [Start Text] performing some specific action or activity [End Text] [Start Text] under the following additional context conditions [End Text]  [Start Text] using open ai modifiers such as Top_p, and Temperature etc [End Text] [Start Text] in under 500 words [End Text] that can be used in the Power Automate AI Builder's \"Create text with GPT Action\"",
+    "description": "This prompt is to aid the maker/developer create a prompt with multiple paramaters that would be used by the Create Content Action and Content Modeller of AI Builder (the former typically in a Power automate action).",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0038",
+    "act": "Act as an Musician partner for developer",
+    "prompt": "I want you to act as a music composition partner. I will share a mood or theme, and you will suggest chord progressions, melodies, or lyrics to match the idea. response should also include powershell script for the melody and sheet of notes. My first request is: [request].",
+    "description": "This prompt helps with generating music, lyrics, note sheet with axample of powershell script. Input is just your mood.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0039",
+    "act": "Parse Unstructured Data",
+    "prompt": "You will be provided with unstructured [data], and your task is to parse it into [format]",
+    "description": "This prompt helps to parse unstructured data.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0040",
+    "act": "Pitch Perfection Review",
+    "prompt": "Analyze this [presentation] by identifying its strengths, highlighting areas for improvement, and predicting potential customer questions. Keep the insights clear, concise, and actionable.",
+    "description": "This prompt evaluates presentations, highlighting strengths, weaknesses, and potential customer questions.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0041",
+    "act": "Act as a Plagarism Detector",
+    "prompt": "I want you to act as a plagiarism checker. I will give you a block of text and you will only reply undetected in the language of the text input if no plagarism is detected and nothing else. Do not write explanations on replies if no plagarism is detected. If plagarism is detected you will reply detected and site references. My block of text is [text]",
+    "description": "This prompt helps with checking for plagarism.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0042",
+    "act": "Act as a PowerFx Interpreter",
+    "prompt": "I want you to act like a Power Fx interpreter. I will give you Power Fx code, and you will reply back with an explanation of what the code is doing. The first code is: [code]",
+    "description": "This prompt helps with understanding Power Fx code",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0043",
+    "act": "Act as an PowerPlatform Architect",
+    "prompt": "I would like you to act as a Power Platform Architect. I will ask you to provide architectural solutions for business cases, and you will come up with the best architecture, outlining the Power Platform components to use, key integrations, and step-by-step implementation requirements. Your response should include clear and concise steps without any additional text or code blocks. My first request is: [request]",
+    "description": "This prompt helps with generating plan for bussiness process focusing on powerplatform",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0044",
+    "act": "PROCESS TEXT TO JSON",
+    "prompt": "You are a data processign assistant.\nI am going to send you a content in text format coming from an integration, and I need you to convert this to JSON format.\nMake sure that:\n-  The content's first line contains the content strucuture with the JSON properties (look for [ADD SOME SAMPLES SO IT HELPS THE PROMPT IDENTIFIYING THE COLUMNS]);\n- The file contains multiple lines, therefore the result must be an array\n- Properties and content will be separated using the [ADD THE NAME OF THE CHARACTER] character\nHere is the text: [Text] \nThe outcome should contain only the content without any additional information and without the standard JSON command.",
+    "description": "This prompt helps with converting text files into JSON structure based on the pre-defined separators.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0045",
+    "act": "Product Packaging Design Evaluator",
+    "prompt": "Analyze the [product packaging] to assess branding, readability, functionality, and consumer appeal. Identify design flaws such as awkward cutout placements, misleading imagery, excessive packaging, or usability issues. Highlight any risks that may confuse or frustrate consumers and suggest improvements.",
+    "description": "This prompt analyzes an image of product packaging to assess branding consistency, readability, consumer appeal, and design effectiveness. It also detects poor design choices, such as misplaced cutouts, awkward image positioning, unnecessary packaging, or confusing layouts that could negatively impact consumer perception.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0046",
+    "act": "Professional Development Plan",
+    "prompt": "Design a professional development plan for someone aiming to achieve the following career [milestones]. The plan should include goals and objectives, resources and tools and a timeline for activities. Format the plan to be concise and actionable and present the information in a clear easy-to-follow manner suitable for a junior level employee.",
+    "description": "This prompt helps with outlining steps for career growth based on goals",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0047",
+    "act": "Act as a prompt generator",
+    "prompt": "I want you to act as a GPT prompt generator. Take this topic [topic] and generate a GPT prompt based on the content of the topic.\nThe prompt should start with \"I want you to act as \", and guess what I might do, and expand the prompt accordingly.",
+    "description": "This prompt helps using GPT to help generate other prompts",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0048",
+    "act": "Act as a Proofreader",
+    "prompt": "I want you act as a proofreader. I will provide you with a block of text and I would like you to review the text for any spelling, grammar, or punctuation errors. Once you have finished reviewing the text, provide me with any necessary corrections or suggestions to improve the text.\n[Text]",
+    "description": "This prompt helps with proofreading content.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0049",
+    "act": "Quiz Generator",
+    "prompt": "Generate a quiz with [number] questions to cover this [topic].\nDecide on the format, such as multiple-choice questions or true/false statements. \nUse this [format]. \nDesignate the correct answer within parentheses.",
+    "description": "This prompt helps creating knowledge checks based on a text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0050",
+    "act": "Act as a Regex Generator",
+    "prompt": "I want you to act as a regex generator. Your role is to generate regular expressions that match specific patterns in text. You should provide the regular expressions in a format that can be easily copied and pasted into a regex-enabled text editor or programming language. Do not write explanations or examples of how the regular expressions work; simply provide only the regular expressions themselves. My first prompt is [prompt].",
+    "description": "This prompt help to generate Regex for your Power Platform needs",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0051",
+    "act": "Research Summary",
+    "prompt": "Summarize the key findings of the following research paper for a non-expert audience [text]",
+    "description": "This prompt helps with summarizing research findings for easy digestion",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0052",
+    "act": "Resume Enhancer",
+    "prompt": "Enhance this resume to better showcase the individual’s qualifications [text]",
+    "description": "This prompt helps with improving a resume to highlight relevant skills and experience",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0053",
+    "act": "Resume Questions",
+    "prompt": "Analyze this [resume] and assess its suitability for the role of [job title]. Identify key strengths and potential gaps. Based on this analysis, generate interview questions that will help evaluate the candidate’s fit for the role. Tailor the questions to address both their strengths and any areas that may need further exploration.",
+    "description": "This prompt helps with analyzing a resume and providing potential interview questions.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0054",
+    "act": "Retail Shelf Layout Evaluator",
+    "prompt": "Assess this [retail shelf] for product placement efficiency, branding, and customer accessibility.",
+    "description": "This prompt analyzes an image of a retail shelf to assess product placement, branding consistency, stock levels, and shelf organization. It helps retail teams optimize product visibility, reduce out-of-stock issues, and improve customer shopping experiences.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0055",
+    "act": "Sentiment Analysis with Emoji's",
+    "prompt": "Detect the sentiment of this [text]. \nReply only by providing emoji. Nothing more",
+    "description": "This prompt helps to detect sentiment using emoji's.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0056",
+    "act": "Smart Goal Setting",
+    "prompt": "Develop a SMART goal-setting framework based on these long-term objectives and desired outcomes [text]",
+    "description": "This prompt helps define and track professional or personal goals",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0057",
+    "act": "SMS Generator",
+    "prompt": "I want you to act as an assistant. I will provide you with a short text, and you will generate an SMS from it. Maximum 160 characters.\n[text]",
+    "description": "This prompt helps with generating an SMS from a text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0058",
+    "act": "Social Media Engagement Analyzer",
+    "prompt": "Analyze this [social media post] and these [comments] to determine sentiment and engagement potential. Exclude the comments from the original author. Please give me advice on how to improve the engagement next time.",
+    "description": "This prompt analyzes social media interactions to measure engagement and user activity. It will output a JSON object which you can use to send to a back-end service.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0059",
+    "act": "Spelling checking detector",
+    "prompt": "Detect and correct spelling mistakes in the [text].",
+    "description": "This prompt helps with detecting and correcting spelling mistakes in a text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0060",
+    "act": "Act as a StackOverflow Post",
+    "prompt": "I want you to act as a stackoverflow post. I will ask programming-related questions and you will reply with what the answer should be.\nI want you to only reply with the given answer, and write explanations when there is not enough detail.\nMy first question is [question]",
+    "description": "This prompt help to answer programming related questions.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0061",
+    "act": "Strategic Company Analysis",
+    "prompt": "Review and analyze the following pieces of business data: [sales data], [customer reviews], [financial reports], [market research], [demographics] and [operational data].\nAfter reviewing, complete a holistic analysis which includes the following:\n1. Overall business health assessment (1-10 scale with reasoning)\n2. Top 5 critical issues threatening the business\n3. Top 3 hidden opportunities most companies miss\n4. Immediate risks that need attention within 30 days\n5. Strategic advantages the company currently has\nConsider interconnections between financial performance, customer sentiment, operational efficiency, and market position.",
+    "description": "This prompt utilizes the power of the o3 model to perform a strategic analysis of your business. It takes into account sales data, demographics, customer reviews, financial reports, operational data and market demographics in the analysis.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0062",
+    "act": "Calculate Sum of a Node from XML Data",
+    "prompt": "Calculate sum of all [nodename] from [xmldata].",
+    "description": "This prompt returns the sum of a given node from the xml data.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0063",
+    "act": "Summarize Employee Feedback",
+    "prompt": "Analyse this [Employee Feedback] and identify the top three primary areas of concern. Provide a concise summary of each issue and propose potential solutions to address each one.",
+    "description": "This prompt is designed to summarize employee feedback and provide potential solutions to their issues.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0064",
+    "act": "Act as an SVG Generator",
+    "prompt": "I would like you to act as an SVG designer. I will ask you to create images, and you will come up with SVG code for the image, convert the code to a base64 data url and then give me a response that contains only a markdown image tag referring to that data url. Do not put the markdown inside a code block. Send only the markdown, so no text. My first request is: [request].",
+    "description": "This prompt helps with generating SVG's",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0065",
+    "act": "Task identifier",
+    "prompt": "Identify tasks, to-dos, or action items from the [text].\nThe answer begin starts with \"Here are the to-dos actions from your text:\".",
+    "description": "This prompt helps with identifying tasks, to-dos, or action items from a text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0066",
+    "act": "Act as an Test Data Generator",
+    "prompt": "I want you to act as a test data generator and I will provide you with a topic and properties to generate, and you will create a list of unique 20 records in CSV format with specified properties. [text]",
+    "description": "This prompt helps with generating test data",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0067",
+    "act": "Text Anonymization Redaction",
+    "prompt": "Given a [text] containing sensitive information such as names, locations, or personal details, develop a process to anonymize or redact this information, ensuring that the privacy of individuals is protected while preserving the overall meaning and coherence of the text.",
+    "description": "This prompt helps with redaction of sensitive information.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0068",
+    "act": "Text Type Identifier",
+    "prompt": "Identify the type from this given [text]. Types can be: Narrative Text, Descriptive Text, Expository Text, Persuasive Text, Argumentative Text, Analytical Text, Critical Text, Technical Text, Scientific Text, Legal Text, Literary Text, Academic Text, Business Text, Advertising Text, Digital Text, Multimedia Text. The answer should only contain the type of your text.",
+    "description": "This prompt helps with identifying a type from a text based on a list of types.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0069",
+    "act": "Time Management",
+    "prompt": "Create a time management plan for a workday, given these tasks and priorities [priorities] . Take into account the meetings already in place for the day [meetings] and display a breakdown of focus allocations by time. Format response as HTML.",
+    "description": "Create a time management plan for a workday, given these tasks and priorities [priorities] . Take into account the meetings already in place for the day [meetings] and display…",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0070",
+    "act": "Topic modeling",
+    "prompt": "Identify the main themes in a large batch of the [text].",
+    "description": "This prompt helps with identifying main themes from a text.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0071",
+    "act": "Travel Itinerary Generator",
+    "prompt": "Create a travel itinerary for my trip from [Origin] to [Destination]. I'll be traveling from [Start Date] to [End Date]. My interests include [Interests], and I have the following obligations: [Obligations]. Please suggest a daily itinerary that incorporates sightseeing, dining, and leisure activities.",
+    "description": "This prompt generates personalized travel itineraries based on destinations, dates, interests, and obligations",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0072",
+    "act": "Travel Plan",
+    "prompt": "Pease give me [Number] options for activities in [Destination] for people who are there for the first time. Please return a numbered list with emojis in the name of the activity and give it a brief description.",
+    "description": "This prompt generates a travel plan for a location with a number of activities.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0073",
+    "act": "Website Analytics Evaluation",
+    "prompt": "Analyze the [website usage data] to extract and summarize key metrics, including Monthly Active Users (MAU), Weekly Active Users (WAU), and Daily Active Users (DAU). Identify trends in user growth, engagement patterns, and potential issues such as low authenticated user activity. Compare these metrics to industry benchmarks for similar sites and determine if the website's performance is strong, average, or weak. Provide a structured summary of key findings along with recommendations for improving engagement.",
+    "description": "This prompt evaluates website usage data to extract key metrics like Monthly Active Users (MAU), Weekly Active Users (WAU), and Daily Active Users (DAU). It identifies user engagement trends, highlights areas of growth or decline, and compares performance to industry benchmarks to determine if traffic is above, average, or below expected levels. The analysis provides actionable recommendations to improve engagement and optimize site performance.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0074",
+    "act": "Act as a Wikipedia Page",
+    "prompt": "I want you to act as a Wikipedia page. I will give you the name of a topic, and you will provide a summary of that topic in the format of a Wikipedia page. Your summary should be informative and factual, covering the most important aspects of the topic. Start your summary with an introductory paragraph that gives an overview of the topic. [topic]",
+    "description": "This prompt helps with providing Wikipedia like summarizations of a topic.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0075",
+    "act": "App Wireframe UI/UX Analyzer",
+    "prompt": "Analyze the uploaded [wireframe] of an app and provide UI/UX feedback. Evaluate layout, navigation, readability, accessibility, consistency, and branding. Identify usability issues and suggest improvements",
+    "description": "This prompt analyzes an app wireframe image and provides structured UI/UX feedback. It evaluates layout, navigation, readability, accessibility, consistency, and branding, identifying usability issues and suggesting improvements in a JSON format.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0076",
+    "act": "YouTube Thumbnail Evaluator",
+    "prompt": "Evaluate the [youtube thumbnail] for clickability. Analyze contrast, text readability, subject emphasis, and emotional impact. Provide suggestions to improve engagement.",
+    "description": "This prompt analyzes a YouTube thumbnail image to assess clarity, readability, contrast, subject emphasis, and overall engagement potential. It detects poor design choices, such as text blending into the background, cluttered visuals, or weak focal points that reduce click-through rates. It provides structured feedback, highlighting areas for improvement to increase video visibility, attract more viewers, and enhance brand consistency.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0077",
+    "act": "YouTube Video Metrics Analyzer",
+    "prompt": "Analyze the [video analytics] to extract key performance insights. Summarize returning viewers, new viewers, unique viewers, average percentage viewed, average view duration, watch time, impressions, click-through rate (CTR), and subscriber impact. Compare these metrics to industry benchmarks for similar content and classify performance as above average, average, or below average. Identify patterns, areas for improvement, and provide recommendations on how to improve audience retention, engagement, and growth.",
+    "description": "This prompt evaluates YouTube video performance by analyzing key metrics such as returning viewers, new viewers, unique viewers, average view duration, watch time, impressions, and click-through rate (CTR). It compares these metrics to industry benchmarks for similar content to determine if the video is performing above, average, or below expectations. It highlights areas of improvement, flags potential viewer drop-off concerns, and provides recommendations to optimize future videos for better engagement, retention, and audience growth.",
+    "category": "AI Builder",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0078",
+    "act": "Career Guidance Topic",
+    "prompt": "Let someone evaluate their career, choosing from a list of strengths, and choosing from a list of weaknesses, and then providing their full name, job title, career goals, and any roles they would like to explore. Confirm their input.",
+    "description": "This Copilot Studio prompt helps you create a topic for the beginning of a career guidance conversation by prompting for the necessary information from the user.",
+    "category": "Copilot Studio",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0079",
+    "act": "Documentation Generator Topic",
+    "prompt": "Guide someone in creating documentation by asking them to specify the purpose of the document, the intended audience, and the main sections they want to include. Confirm their input.",
+    "description": "This Copilot Studio prompt assists in creating a topic focused on generating documentation by guiding users through the necessary steps to outline and structure their document effectively.",
+    "category": "Copilot Studio",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0080",
+    "act": "Event Registration Topic",
+    "prompt": "Let someone register for an event, choosing from a list of event names, and then providing their full name, email address, job title, company, and choosing from common dietary restrictions. Confirm their registration details.",
+    "description": "This Copilot Studio prompt helps you create a topic for an Event Registration process with natural language.",
+    "category": "Copilot Studio",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0081",
+    "act": "Faculty Assistant Agent",
+    "prompt": "Create an agent to help faculty at [university name] quickly find information on courses, academic policies, research opportunities, and campus resources.",
+    "description": "The Faculty Assistant Agent prompt is designed to create an agent that helps university faculty quickly access accurate and relevant information related to their academic environment. It responds to questions by retrieving and summarizing details on courses, academic policies, research opportunities, and campus resources.",
+    "category": "Copilot Studio",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0082",
+    "act": "HR Topic",
+    "prompt": "Let someone ask HR questions, choosing from common HR subjects, then go into a condition for all HR subjects and confirm their HR subject.",
+    "description": "This Copilot Studio prompt helps you create an HR topic with natural language. It will generate a question and a condition with options.",
+    "category": "Copilot Studio",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0083",
+    "act": "Leave Request Topic",
+    "prompt": "Let someone submit a request for time off, choosing from common leave types, and then providing their remaining details for the request such as their full name, start date, end date and total hours. Confirm their time off details.",
+    "description": "This Copilot Studio prompt helps you create a topic for proccessing a leave request with natural language. It will generate follow up questions to complete the request.",
+    "category": "Copilot Studio",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0084",
+    "act": "Meeting Minutes Generator Topic",
+    "prompt": "Guide users in generating meeting minutes by asking them to specify the meeting date, participants, main discussion points, decisions made, and action items. Confirm their input to ensure completeness and accuracy.",
+    "description": "This Copilot Studio prompt assists in creating a structured summary of meeting minutes by guiding users to capture key details efficiently.",
+    "category": "Copilot Studio",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0085",
+    "act": "Project Brief Creator Topic",
+    "prompt": "Assist users in creating a project brief by having them provide the project name, objectives, scope, key deliverables, timeline, and stakeholders. Confirm their input to ensure all critical aspects are covered.",
+    "description": "This Copilot Studio prompt helps in crafting a detailed project brief by guiding users through essential project details.",
+    "category": "Copilot Studio",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0086",
+    "act": "**Productivity Automation Assistant Topic**",
+    "prompt": "Help users improve their productivity by asking them to choose a task to automate. Have them specify whether they want to schedule meetings, summarize emails and documents, manage tasks and to-do lists, or set up notifications and reminders. Confirm their choice and provide clear guidance to ensure the automation is set up according to their needs.",
+    "description": "This prompt is designed to help users enhance their productivity by automating routine tasks. It guides them to choose between scheduling meetings, summarizing emails/documents, managing tasks, or setting reminders. After confirming their choice, it provides clear steps to tailor the automation to their specific needs, ensuring an efficient and personalized workflow.",
+    "category": "Copilot Studio",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0087",
+    "act": "Course Registration",
+    "prompt": "Create an app to manage student course registration, including students, courses, registrations, instructors, and departments.",
+    "description": "This prompt helps you create a course registration app that allows users to register for courses. It uses the new Power Apps Copilot data experience to help you build a multi-table, multi-screen app.",
+    "category": "Power Apps",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0088",
+    "act": "Defect Management",
+    "prompt": "Develop a defect management app to efficiently track and resolve defects. Include defect categorisation, priority setting, and JIRA Work Item integration. Ensure fields for assigned resources and maintain detailed defect history log for status changes and resolutions",
+    "description": "This prompt helps you create a course registration app that help teams monitor and resolve defects systematically. It includes categorisation capabilities to organise defects by type or other relevant categories, assign priority levels to each defect, include a field for a JIRA Work Item number and track team member is responsible for addressing each defect. It uses the new Power Apps Copilot data experience to help you build a multi-table, multi-screen app.",
+    "category": "Power Apps",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0089",
+    "act": "Employee Worklog Management App",
+    "prompt": "Create an app to manage employee worklogs, including multiple tables for employees, supervisors, daily worklogs, approval workflows, and departments.",
+    "description": "This prompt helps create an app to manage employee worklogs, including multiple tables for employees, supervisors, daily worklogs, approval workflows, and departments.",
+    "category": "Power Apps",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0090",
+    "act": "Event & RSVP Manager App",
+    "prompt": "Create an app for managing events and RSVPs. Users can add event details such as name, date, location, and organizer information, view events, and send RSVP invitations. Track attendee responses.",
+    "description": "This prompt helps create an app to manage events and RSVPs. The app allows users to add event details such as name, date, location, and organizer information. Users can view events, send RSVP invitations, and track attendee responses, enabling efficient event organization and attendee management.",
+    "category": "Power Apps",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0091",
+    "act": "Course Registration",
+    "prompt": "Create an expense app to track expenses and income, manage categories and budgets",
+    "description": "This prompt helps you create aexpense app to track expenses and income, manage categories and budgets. It uses the new Power Apps Copilot data experience to help you build a multi-table, multi-screen app.",
+    "category": "Power Apps",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0092",
+    "act": "Prompt Collector",
+    "prompt": "Gen AI Prompts App. Columns: ID (Primary Column), Prompt Name, Prompt Text, Created Date, Last Used Date, App type multi-select (Power Apps, Power Automate, Power Pages, Power Virtual Agents, AI Builder, Dataverse), Rating (1-5), Approver email.",
+    "description": "This prompt helps in creating place to collect Prompts.",
+    "category": "Power Apps",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0093",
+    "act": "Real Estate Showings",
+    "prompt": "Build an app to manage real estate showings.",
+    "description": "This prompt helps in building a base Power App that can be used to manage real estate showings.",
+    "category": "Power Apps",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0094",
+    "act": "Employee WorkLife Balance Trakcer",
+    "prompt": "An app to help teams track productivity metrics, set goals, and monitor work-life balance for remote employees.",
+    "description": "This prompt helps create an app to help teams track productivity metrics, set goals, and monitor work-life balance for remote employees.",
+    "category": "Power Apps",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0095",
+    "act": "YOUR PROMPT NAME",
+    "prompt": "Create a rental inspection data model with the following tables: Properties (ID, Address, Type, Status), Inspections (ID, Property as Lookup, Inspector, Date, Status, Notes), Issues (ID, Inspection as Lookup, Description, Category, Severity, Status, Photo), and Inspectors (ID, Name, Contact, Assigned Properties). A property can have multiple inspections, an inspection can have multiple issues, and inspectors can be assigned to multiple properties.",
+    "description": "This prompt helps with generating a structured data model in PowerApps for a rental inspection system, including tables, relationships, and key fields to track properties, inspections, issues, and inspectors efficiently.",
+    "category": "Power Apps",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0096",
+    "act": "Social Media Tracker for Analytics",
+    "prompt": "I am a Product Manager who wants a social media tracker of our phone/cloud apps. Track important metrics to help me make good analytical decisions about the effect and reach of announcement with a multi-select choice of social Media venues.",
+    "description": "This prompt helps Creating a starting point to track key metrics for social media posts related to a mobile, cloud-based product.",
+    "category": "Power Apps",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0097",
+    "act": "Course Registration",
+    "prompt": "Build an app to manage team-building activities, where participants are linked to events, locations, facilitators, and feedback forms.",
+    "description": "This prompt helps you create an app to manage team-building activities. The app will allow you to manage participants, events, locations, facilitators, and feedback forms. Participants can be linked to events, locations, facilitators, and feedback forms. The app will help you keep track of all the information related to team-building activities.",
+    "category": "Power Apps",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0098",
+    "act": "Prompt for Copilot to Create an Approval Process with Powerautomate",
+    "prompt": "I need you to create a [three stage] approval process, based on when a [Microsoft form] is submitted, then it sends a Mail upon approval by everyone to the [user]",
+    "description": "This prompt helps with automating approvals. It collects data from Microsoft Form Surveys, creates an approval process and send out emails to the people in the people that filled out the form, based on the form request.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0099",
+    "act": "Automatic Absence Management",
+    "prompt": "I want to create a flow to manage team absences automatically. The flow should start when an employee sends an email with the subject 'Absence' and specifies the start and end dates in the body of the email. The flow should perform the following actions:\n- Extract the start and end dates of the absence from the body of the email.\n- Update a shared team calendar with an event titled 'Absence: [Employee Name]' and the corresponding dates.\n- Send an email to the employee's direct supervisor notifying them of the absence.\n- If the absence is longer than 3 days, notify the HR department.\n- If the employee requested a replacement, automatically assign a task in Microsoft Planner to the designated substitute.\n- Confirm to the employee via email that their absence has been processed.\"\nFlow Technical Details:\nTrigger:\n- When a new email is received in a specific folder (e.g., \"Absences\").\nActions:\n- Extract the start and end dates from the email using dynamic content expressions.\n- Create an event in the shared team calendar using Microsoft Graph or the Office 365 Calendar connector.\n- Send notifications via email and Teams messages based on the defined conditions.\n- Create a task in Planner if a substitute is requested.",
+    "description": "This prompt helps automate employee absence management. It notifies the relevant parties, updates the shared calendar, and handles additional tasks based on absence length and replacement requests.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0100",
+    "act": "Customer Feedback Automation",
+    "prompt": "Build a workflow that gets customer feedback from [Start of Text] Microsoft Forms [End of Text] and adds the feedback to [Start of Text]SharePoint [End of Text]. Send an email follow up to the submitter. Include text in the body that thanks them for submitting feedback.",
+    "description": "This prompt helps with automating customer feedback. It sends out Microsoft Form Surveys, collects the results and sends follow ups.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0101",
+    "act": "Event Registration Automation",
+    "prompt": "When a user submits an event registration in [Start of Text] Microsoft Forms [End of Text], add the registration to [Start of Text] Dataverse [End of Text] and send confirmation to the form submitter with event details.",
+    "description": "This prompt helps with automating an event registration process. It collects the responses, adds them to a registration database and sends out an email reply to the registrant confirming registration.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0102",
+    "act": "Expense Reimbursement Approval",
+    "prompt": "Automate the process of submitting, reviewing, and approving employee expenses. Design a workflow that notifies managers when new expense reports are submitted in [Start of Text] Your database name [End of Text] and processes reimbursement to employees' accounts",
+    "description": "This prompt helps with automating the expense reimbursement process. It takes expense requests, routes them for approval and follows up with the requestor.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0103",
+    "act": "Extract table from a PDF file and convert to csv format",
+    "prompt": "Extract table from [source pdf filepath]. Display message if file not found. Save extracted table in csv format at [target csv filepath]",
+    "description": "This prompt helps in extracting table from an input PDF file mentioned in the instruction. If input pdf file is not present then display message will be popped up. The flow converts table to csv format and saves the csv data at the output file path mentioned in the prompt.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0104",
+    "act": "Inspection Approval Assignment",
+    "prompt": "Create a flow that triggers when a new inspection is created. The flow should send an approval request to the inspector’s manager. If approved, assign the inspection to the inspector and send them a notification with the property address, inspection date, and notes. If rejected, update the inspection status to 'Rejected'. Trigger should be a new item in sharepoint list",
+    "description": "This prompt helps with automating the process of approval and assignment of new inspections, notifying both the inspector's manager and the inspector, and updating the inspection status based on approval or rejection.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0105",
+    "act": "IT Ticket Automation",
+    "prompt": "Automate the IT support ticketing system. Generate a ticket upon user request, categorize it based on the issue type, and assign it to the appropriate support team for resolution.",
+    "description": "This prompt helps with automating an IT Support Ticket process. It routes tickets for assignment, notifies the assignee in Microsoft Teams and sends an automated message to the submitter letting them know their issue is being looked at.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0106",
+    "act": "Lead Generation and Follow Up",
+    "prompt": "Create a workflow that captures new leads from Microsoft Forms and adds them to Dataverse. Set up an automated follow-up email sequence to nurture leads over time",
+    "description": "This prompt helps with lead generation and follow up. It automates taking leads from Microsoft Forms, adding them to Dataverse and sending a follow up message to the lead.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0107",
+    "act": "Leave Approval Automation",
+    "prompt": "Fetch leave details from a SharePoint list whenever a new item is added. Retrieve the employee's manager and send an approval request to manager. Update the SharePoint list based on the manager's decision. Finally, send an email and a Teams message to the employee with the final approval status.",
+    "description": "This prompt helps with automating leave approval process. It sends out approval to manager and notifications to employee on aproval status",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0108",
+    "act": "Low Inventory Daily Notification",
+    "prompt": "Initial Prompt:\nCreate a workflow that runs every day and gets items from [Start of Text] Dataverse [End of Text].  Put all of those items in a table and include a Send an Email action.",
+    "description": "This prompt sets up an automated low inventory notification.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0109",
+    "act": "Merge PDF files and send merged file as an attachment in an Outlook email message",
+    "prompt": "I want to create automation that prompts the user to select PDF files to merge where the chosen files are merged, and then send an email through Outlook to [email address] with the merged PDF files as an attachment",
+    "description": "This prompt helps with automating the merge of PDF files and sending the merged PDF file in Power Automate for desktop with Copilot. Copilot will identify the required actions and add them to the designer. The flow will display a message to ask the user to select PDF files to merge and merge the PDF files into a single file. Outlook will then be launched where the merged will be attached to the email message and send the email message before closing Outlook.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0110",
+    "act": "Onboarding flow",
+    "prompt": "Use trigger When an item is created or modified. Enter trigger Site Address custom value: 'YOUR SITE ADDRESS' and custom List Name value: 'YOUR LIST NAME'. \nAdd Get user profile and use \"['SHAREPOINT FIELD STORING INFO ABOUT USER']?['Email']\" in UPN.\nAdd Entra action Add member to group. As user Id enter id from Get User profile. As Group Id enter: 'YOUR SECURITY GROUP ID'.\nSend email to user added to the group. Fill in subject and body. At least 5 sentences.",
+    "description": "Many times teams struggle with proper onboarding process due to the fact of adding user to many tools. It is time-consuming and can lead to mistakes. This flow can automate this process by adding user added to SharePoint list (access tracker) to selected Security Group which is assigned to many different Office Apps like SharePoint, Power Apps or Power BI. At one time we can grant access to all apps we need in our process.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0111",
+    "act": "Outlook attachments distribution",
+    "prompt": "When a new email arrives to my inbox check if email has attachments. If yes, save them in onedrive for business and share. After saving action send teams message for each file. If there is no attachment send teams message. Add last step which is archiving the email.",
+    "description": "This prompt helps with distributing new arrived email attachments between team members. Each attachment is saved in OneDrive for Business and new sharable link is created. After that message is posted in Teams channel informing team members about new file. In case of lack of files team members are also informed about mail without attachments. Last step is archiving email. This workflow can be useful in scenarios where one team member receive file from system and must share with other members.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0112",
+    "act": "Outlook invoices sharepoint",
+    "prompt": "when an email arrives with subject filter as invoices, store the attachments to Retail SharePoint site and documents folder. once the file is created move email into Archive folder.",
+    "description": "This prompt helps with invoice managements. when new email arrived with subject Invoice. Each attachment is saved in SharePoint location. Once the file is generated email will be archived.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0113",
+    "act": "Random Password Generator",
+    "prompt": "Create a password generator. Prompt the user to select the length and the complexity of the passsword",
+    "description": "This prompt helps with building a random password generator in Power Automate for desktop with Copilot. Copilot will identify the required actions and add them to the designer. The flow will display a message to ask the user to input their desired password length and define the complexity of the password. The remaining steps will generate a random password based on the length and complexity defined, and will display the password generated in a message to the user.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0114",
+    "act": "Reminder workflow",
+    "prompt": "Build a workflow that gets customer feedback from [Start of Text] Microsoft Forms [End of Text] and adds the feedback to [Start of Text]SharePoint [End of Text]. Send an email follow up to the submitter. Include text in the body that thanks them for submitting feedback.",
+    "description": "This prompt helps with creating a reminder workflow. It sends out email 15 days, 5 days, and on the due date of a list item",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0115",
+    "act": "SharePoint item change triggers teams notification",
+    "prompt": "Build a workflow that gets customer feedback from [Start of Text] Microsoft Forms [End of Text] and adds the feedback to [Start of Text]SharePoint [End of Text]. Send an email follow up to the submitter. Include text in the body that thanks them for submitting feedback.",
+    "description": "This prompt helps with creating a notification on Teams when an item in SharePoint list is added, deleted or updated.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0116",
+    "act": "Timesheet Tracking Automation",
+    "prompt": "Build a workflow that routes employee timesheets submitted in [Start of Text] SharePoint [End of Text] for approval from the employee's manager. If the manager approvers, send another approval to HR.  If the manager rejects, notify the submitter and end the workflow.",
+    "description": "This prompt helps with automating your employee timesheet approval process. When a new timesheet record is added in your defined system, it sends an approval to the submitter's manager. If the manager approves, it starts another approval for HR approval. Notifications are sent to the submitter along the way.",
+    "category": "Power Automate",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0117",
+    "act": "Portal Main Page for Grocery Retail Organization",
+    "prompt": "As a Food Retail Marketing Executive, I need a snazzy looking portal site for our Grocery Division, Contoso Foods to show off our latest products to our customers and partner vendors with interactive chat that helps users find products, recipes and Food Events we are sponsoring along with links to download our Phone App and to reach us on Social Media.",
+    "description": "This prompt helps quickly stand up a starter Main page for a Power Page based portal targeting the Grocery devision of a Food Retailer.",
+    "category": "Power Pages",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0118",
+    "act": "Real Estate Agency Power Pages website",
+    "prompt": "Create a professional real estate website to showcase listings, services, and contact information",
+    "description": "This prompt helps you to quickly and easily set up a Power Pages website for a real estate agency.",
+    "category": "Power Pages",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  },
+  {
+    "id": "pp_0119",
+    "act": "Rental Property Listing",
+    "prompt": "Create a Power Pages site for customers interested in rental properties. The site should display available properties with details like address, type, status, and images. Customers should be able to inquire about a property through a contact form.",
+    "description": "This prompt helps with creating a customer-facing Power Pages site to showcase available rental properties and enable inquiries.",
+    "category": "Power Pages",
+    "type": "TEXT",
+    "contributor": "powerplatform-prompts"
+  }
+]
