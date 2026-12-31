@@ -886,7 +886,10 @@
         var hubPromise = fetchJson("./gpt_hub_prompts.json").catch(function () {
           return [];
         });
-        Promise.all([basePromise, rulesPromise, archivePromise, hazirPromise, systemPromise, pmPromise, ppPromise, hubPromise])
+        var gzPromise = fetchJson("./guizang_prompts.json").catch(function () {
+          return [];
+        });
+        Promise.all([basePromise, rulesPromise, archivePromise, hazirPromise, systemPromise, pmPromise, ppPromise, hubPromise, gzPromise])
           .then(function (results) {
             var base = results[0];
             var rules = Array.isArray(results[1]) ? results[1] : [];
@@ -896,7 +899,8 @@
             var pm = Array.isArray(results[5]) ? results[5] : [];
             var pp = Array.isArray(results[6]) ? results[6] : [];
             var hub = Array.isArray(results[7]) ? results[7] : [];
-            var merged = rules.concat(Array.isArray(base) ? base : []).concat(music).concat(hazir).concat(system).concat(pm).concat(pp).concat(hub);
+            var gz = Array.isArray(results[8]) ? results[8] : [];
+            var merged = rules.concat(Array.isArray(base) ? base : []).concat(music).concat(hazir).concat(system).concat(pm).concat(pp).concat(hub).concat(gz);
             loadData(merged, "fetch");
           })
           .catch(function (err) {
