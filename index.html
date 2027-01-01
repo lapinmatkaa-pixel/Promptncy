@@ -256,8 +256,12 @@
       position: relative;
     }
     .prompt.collapsed {
-      max-height: calc(3 * 1.55em + 22px);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
       overflow: hidden;
+      transition: max-height 0.2s ease;
     }
     .prompt.collapsed::after {
       content: "";
@@ -292,6 +296,26 @@
       .card { padding: 12px; }
       .len { margin-left: 0; }
       .brand h1 { font-size: 16px; }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: 7px 12px; gap: 8px; }
+      .brand { gap: 8px; }
+      .brand h1 { font-size: 15px; }
+      .stats { font-size: 11px; }
+      .topbar .btn { padding: 5px 8px; font-size: 12px; }
+      .controls { padding: 7px 12px; gap: 6px; }
+      #search { flex: 1 1 100%; min-width: 0; padding: 7px 10px; font-size: 14px; }
+      .controls select { flex: 1 1 calc(50% - 3px); min-width: 0; padding: 6px 8px; font-size: 12px; }
+      .controls .btn { padding: 6px 10px; font-size: 12px; }
+      #favFilter { flex: 1 1 auto; }
+      main { padding: 0 12px 28px; }
+      .list { gap: 8px; }
+      .card { padding: 10px 12px; }
+      .card-head { gap: 8px; }
+      .act { font-size: 15px; }
+      .meta { gap: 6px; margin: 6px 0 8px; }
+      .status { padding: 4px 0 8px; font-size: 12px; }
+      .len { margin-left: 0; }
     }
   </style>
 </head>
@@ -351,7 +375,7 @@
         <h2 class="act"></h2>
         <div class="card-tools">
           <button class="btn fav" type="button" aria-pressed="false" aria-label="Favorilere ekle">☆</button>
-          <button class="btn copy" type="button">Copy</button>
+          <button class="btn copy" type="button">Kopyala</button>
         </div>
       </div>
       <div class="meta">
@@ -510,6 +534,25 @@
         return (h >>> 0).toString(36);
       }
 
+      /* ---------- biçim yardımcıları ---------- */
+
+      function cleanCategory(value) {
+        if (typeof value !== "string") return "";
+        var s = value.trim();
+        var low = s.toLowerCase();
+        if (low === "undefined" || low === "null") return "";
+        return s;
+      }
+
+      // Tamamen küçük harfli kelimelerin ilk harfini büyütür; "DeepSeek" gibi
+      // zaten büyük harf taşıyan adları bozmaz.
+      function titleCase(text) {
+        return String(text).replace(/[^\s-]+/g, function (word) {
+          if (word !== word.toLocaleLowerCase("tr")) return word;
+          return word.charAt(0).toLocaleUpperCase("tr") + word.slice(1);
+        });
+      }
+
       /* ---------- kartlar ---------- */
 
       function buildCard(p) {
@@ -518,15 +561,22 @@
         title.textContent = p.act || "(başlıksız)";
 
         var typeBadge = node.querySelector(".badge.type");
-        typeBadge.textContent = p.type || "?";
-        typeBadge.classList.add("type-" + (p.type || "UNKNOWN"));
+        if (p.type) {
+          typeBadge.textContent = p.type;
+          typeBadge.classList.add("type-" + p.type);
+        } else {
+          typeBadge.hidden = true;
+          typeBadge.remove();
+        }
 
         var subBadge = node.querySelector(".badge.sub");
-        if (p.subcategory) {
-          subBadge.textContent = p.subcategory;
+        var subText = cleanCategory(p.subcategory);
+        if (subText) {
+          subBadge.textContent = titleCase(subText);
           subBadge.hidden = false;
         } else {
           subBadge.hidden = true;
+          subBadge.remove();
         }
 
         var descEl = node.querySelector(".desc");
@@ -648,7 +698,7 @@
             copyBtn.textContent = ok ? "Kopyalandı ✓" : "Kopyalanamadı";
             clearTimeout(copyBtn._timer);
             copyBtn._timer = setTimeout(function () {
-              copyBtn.textContent = "Copy";
+              copyBtn.textContent = "Kopyala";
             }, 1500);
           });
         });
@@ -699,7 +749,7 @@
           if (state.onlyFavs && !favs[p._id]) return false;
           if (devFilter !== "all" && String(p.forDevs) !== devFilter) return false;
           if (typeFilter !== "all" && p.type !== typeFilter) return false;
-          if (state.sub !== "all" && p.subcategory !== state.sub) return false;
+          if (state.sub !== "all" && (p.subcategory || "").toLocaleLowerCase("tr") !== state.sub) return false;
           if (q && p._search.indexOf(q) === -1) return false;
           return true;
         });
@@ -737,8 +787,8 @@
           description: typeof item.description === "string" ? item.description.trim() : "",
           tags: tags,
           exclude: typeof item.exclude === "string" ? item.exclude.trim() : "",
-          subcategory: typeof item.subcategory === "string" ? item.subcategory.trim() : "",
-          category: typeof item.category === "string" ? item.category.trim() : "",
+          subcategory: cleanCategory(item.subcategory),
+          category: cleanCategory(item.category),
         };
         if (!p.subcategory && p.category) p.subcategory = p.category;
         if (!p.act || !p.prompt) return null;
@@ -755,13 +805,15 @@
         var list = [];
         for (var i = 0; i < state.all.length; i++) {
           if (typeFilter && typeFilter !== "all" && state.all[i].type !== typeFilter) continue;
-          var s = state.all[i].subcategory;
-          if (s && !seen[s]) {
-            seen[s] = true;
-            list.push(s);
+          var s = cleanCategory(state.all[i].subcategory);
+          if (!s) continue;
+          var key = s.toLocaleLowerCase("tr");
+          if (!seen[key]) {
+            seen[key] = true;
+            list.push({ key: key, label: titleCase(s) });
           }
         }
-        list.sort(function (a, b) { return a.localeCompare(b, "tr"); });
+        list.sort(function (a, b) { return a.label.localeCompare(b.label, "tr"); });
         els.sub.replaceChildren();
         var allOpt = document.createElement("option");
         allOpt.value = "all";
@@ -769,8 +821,8 @@
         els.sub.appendChild(allOpt);
         for (var j = 0; j < list.length; j++) {
           var opt = document.createElement("option");
-          opt.value = list[j];
-          opt.textContent = list[j];
+          opt.value = list[j].key;
+          opt.textContent = list[j].label;
           els.sub.appendChild(opt);
         }
         els.sub.value = "all";
