@@ -63,7 +63,6 @@
     .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
     .brand .logo { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
     .brand .logo::before { content: "◆"; color: var(--accent); margin-right: 6px; font-size: 13px; vertical-align: 1px; }
-    .stats { color: var(--muted); font-size: 12px; }
 
     .hero {
       text-align: center;
@@ -157,9 +156,12 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
+      padding-right: 28px;
       padding-bottom: 2px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
     }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
@@ -398,7 +400,6 @@
       .topbar { padding: 8px 14px; gap: 8px; }
       .brand { gap: 8px; }
       .brand .logo { font-size: 16px; }
-      .stats { font-size: 11px; }
       .topbar .btn { padding: 5px 9px; font-size: 12px; }
       .hero { padding: 14px 14px 2px; }
       .hero h1 { font-size: 21px; }
@@ -427,7 +428,6 @@
   <header class="topbar">
     <div class="brand">
       <span class="logo">Promptncy</span>
-      <span id="stats" class="stats"></span>
     </div>
     <button id="themeToggle" class="btn" type="button" aria-label="Temayı değiştir">🌙 Koyu tema</button>
   </header>
@@ -551,7 +551,6 @@
         favCount: document.getElementById("favCount"),
         list: document.getElementById("list"),
         status: document.getElementById("status"),
-        stats: document.getElementById("stats"),
         heroCount: document.getElementById("heroCount"),
         loadMore: document.getElementById("loadMore"),
         theme: document.getElementById("themeToggle"),
@@ -834,7 +833,6 @@
       function updateStats() {
         var filteredText = state.filtered.length.toLocaleString("tr-TR");
         var allText = state.all.length.toLocaleString("tr-TR");
-        els.stats.textContent = filteredText + " / " + allText + " prompt";
         if (els.heroCount) els.heroCount.textContent = filteredText + " / " + allText;
       }
 
@@ -1157,12 +1155,6 @@
       function syncFavFilter() {
         els.favFilter.setAttribute("aria-pressed", String(state.onlyFavs));
       }
-
-      els.favFilter.addEventListener("click", function () {
-        state.onlyFavs = !state.onlyFavs;
-        syncFavFilter();
-        applyFilters();
-      });
 
       var chipButtons = document.querySelectorAll(".chip");
       for (var ci = 0; ci < chipButtons.length; ci++) {
