@@ -104,6 +104,8 @@
       margin: 0 auto;
       width: 100%;
     }
+    .search-row { display: contents; }
+    .btn.clear.is-idle { opacity: 0.45; }
     #search {
       flex: 1 1 260px;
       min-width: 200px;
@@ -304,7 +306,14 @@
       .stats { font-size: 11px; }
       .topbar .btn { padding: 5px 8px; font-size: 12px; }
       .controls { padding: 7px 12px; gap: 6px; }
-      #search { flex: 1 1 100%; min-width: 0; padding: 7px 10px; font-size: 14px; }
+      .search-row {
+        display: flex;
+        gap: 8px;
+        flex: 1 1 100%;
+        align-items: center;
+      }
+      #search { flex: 1 1 auto; min-width: 0; padding: 7px 10px; font-size: 14px; }
+      .search-row .btn { flex: 0 0 auto; }
       .controls select { flex: 1 1 calc(50% - 3px); min-width: 0; padding: 6px 8px; font-size: 12px; }
       .controls .btn { padding: 6px 10px; font-size: 12px; }
       #favFilter { flex: 1 1 auto; }
@@ -329,7 +338,10 @@
   </header>
 
   <section class="controls" aria-label="Filtreler">
-    <input id="search" type="search" placeholder="Başlık, prompt veya katkıcı ara…" aria-label="Ara" autocomplete="off">
+    <div class="search-row">
+      <input id="search" type="search" placeholder="Başlık, prompt veya katkıcı ara…" aria-label="Ara" autocomplete="off">
+      <button id="clearBtn" class="btn clear" type="button">Temizle</button>
+    </div>
     <select id="forDevsFilter" aria-label="Geliştirici filtresi">
       <option value="all">Geliştirici: tümü</option>
       <option value="true">Geliştirici: evet</option>
@@ -349,7 +361,6 @@
       <option value="all">Alt kategori: tümü</option>
     </select>
     <button id="favFilter" class="btn fav-filter" type="button" aria-pressed="false">★ Sadece Favoriler (<span id="favCount" class="fav-count">0</span>)</button>
-    <button id="clearBtn" class="btn" type="button">Temizle</button>
   </section>
 
   <main>
@@ -741,7 +752,16 @@
         els.loadMore.textContent = "Daha fazla göster (" + remaining.toLocaleString("tr-TR") + " kaldı)";
       }
 
+      function updateClearState() {
+        if (!els.clear) return;
+        var idle = !state.query.trim() && state.forDevs === "all" && state.type === "all" &&
+          state.sub === "all" && !state.onlyFavs;
+        els.clear.classList.toggle("is-idle", idle);
+        els.clear.setAttribute("aria-disabled", String(idle));
+      }
+
       function applyFilters() {
+        updateClearState();
         var q = state.query.trim().toLowerCase();
         var devFilter = state.forDevs;
         var typeFilter = state.type;
@@ -1046,6 +1066,7 @@
 
       initTheme();
       loadFavs();
+      updateClearState();
       updateFavCount();
       if (!els.template || !els.list) {
         setStatus("Sayfa şablonu bulunamadı.", true);
