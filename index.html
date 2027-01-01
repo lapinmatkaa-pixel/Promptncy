@@ -3,22 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prompt Görüntüleyici</title>
+  <title>Promptncy — Prompt Kütüphanesi</title>
   <style>
     :root {
-      --bg: #f5f6f8;
+      --bg: #ffffff;
       --panel: #ffffff;
-      --panel-2: #f9fafb;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --accent: #4f46e5;
-      --accent-soft: #eef2ff;
-      --code-bg: #f3f4f6;
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      --panel-2: #f4f4f5;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: #fff1e7;
+      --code-bg: #f4f4f5;
+      --shadow: 0 1px 2px rgba(24, 24, 27, 0.05);
       --ok: #15803d;
       --bad: #b91c1c;
-      --star: #d97706;
+      --star: #ea580c;
     }
     [data-theme="dark"] {
       --bg: #0b0f17;
@@ -27,13 +28,14 @@
       --text: #e5e7eb;
       --muted: #9ca3af;
       --border: #1f2937;
-      --accent: #818cf8;
-      --accent-soft: #1e1b4b;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --accent-soft: #2a1608;
       --code-bg: #0b1220;
       --shadow: none;
       --ok: #4ade80;
       --bad: #f87171;
-      --star: #fbbf24;
+      --star: #f97316;
     }
 
     * { box-sizing: border-box; }
@@ -58,9 +60,43 @@
       background: var(--panel);
       border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; min-width: 0; }
-    .brand h1 { font-size: 18px; margin: 0; letter-spacing: -0.01em; }
-    .stats { color: var(--muted); font-size: 13px; }
+    .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+    .brand .logo { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    .brand .logo::before { content: "◆"; color: var(--accent); margin-right: 6px; font-size: 13px; vertical-align: 1px; }
+    .stats { color: var(--muted); font-size: 12px; }
+
+    .hero {
+      text-align: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 22px 20px 4px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    .hero-sub {
+      margin: 0 auto 12px;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .hero-badge strong { font-variant-numeric: tabular-nums; font-weight: 700; }
+    [data-theme="dark"] .hero-badge { background: rgba(249, 115, 22, 0.14); }
 
     button, select, input {
       font: inherit;
@@ -86,40 +122,82 @@
       color: #fff;
     }
     .btn.primary:hover { opacity: 0.92; color: #fff; }
-    .fav-filter.active {
-      border-color: var(--star);
-      color: var(--star);
-      background: var(--panel);
-    }
-    .fav-filter.active:hover { color: var(--star); }
     .fav-filter .fav-count { font-variant-numeric: tabular-nums; }
 
     .controls {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 10px;
-      padding: 14px 20px;
-      align-items: center;
+      padding: 12px 20px 14px;
       max-width: 1100px;
       margin: 0 auto;
       width: 100%;
     }
-    .search-row { display: contents; }
+    .search-row { display: flex; gap: 8px; align-items: center; width: 100%; }
     .btn.clear.is-idle { opacity: 0.45; }
     #search {
-      flex: 1 1 260px;
-      min-width: 200px;
-      padding: 9px 12px;
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 10px 18px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--panel);
+      border-radius: 999px;
+      background: var(--panel-2);
+      font-size: 14px;
     }
-    .controls select {
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+    #search::placeholder { color: var(--muted); }
+    #search:focus {
+      outline: none;
+      border-color: var(--accent);
       background: var(--panel);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-row .btn { border-radius: 999px; padding: 9px 14px; flex: 0 0 auto; }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.active,
+    .chip.active:hover {
+      background: #ea580c;
+      border-color: #ea580c;
+      color: #ffffff;
+    }
+    [data-theme="dark"] .chip.active,
+    [data-theme="dark"] .chip.active:hover {
+      background: #f97316;
+      border-color: #f97316;
+      color: #ffffff;
+    }
+
+    .select-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .controls select {
+      padding: 7px 10px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel-2);
+      color: var(--text);
+      cursor: pointer;
+      min-width: 0;
     }
 
     main {
@@ -154,11 +232,11 @@
     .list { display: flex; flex-direction: column; gap: 12px; }
 
     .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
+      background: var(--panel-2);
+      border: 1px solid transparent;
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: none;
     }
     .card-head {
       display: flex;
@@ -181,13 +259,17 @@
       border-radius: 4px;
     }
     .btn.fav {
-      padding: 6px 9px;
-      font-size: 15px;
+      background: transparent;
+      border-color: transparent;
+      padding: 2px 6px;
+      font-size: 18px;
       line-height: 1;
+      color: var(--muted);
     }
+    .btn.fav:hover { color: var(--star); border-color: transparent; }
     .btn.fav.active {
       color: var(--star);
-      border-color: var(--star);
+      border-color: transparent;
     }
     .btn.fav.active:hover { color: var(--star); }
     .meta {
@@ -247,9 +329,9 @@
     .prompt {
       margin: 0;
       padding: 10px 12px;
-      background: var(--code-bg);
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 13px;
       line-height: 1.55;
@@ -272,21 +354,34 @@
       right: 0;
       bottom: 0;
       height: 1.6em;
-      background: linear-gradient(to bottom, transparent, var(--code-bg));
+      background: linear-gradient(to bottom, transparent, var(--panel));
       pointer-events: none;
     }
 
-    .card-actions { margin-top: 8px; display: flex; gap: 8px; }
-    .toggle {
+    .card-actions { margin-top: 10px; display: flex; align-items: center; gap: 14px; }
+    .btn.copy {
       background: none;
       border: none;
       padding: 0;
       color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn.copy:hover { color: var(--accent-hover); border-color: transparent; }
+    .toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--muted);
       cursor: pointer;
       font-size: 13px;
       text-decoration: underline;
       text-underline-offset: 2px;
     }
+    .toggle:hover { color: var(--accent); }
+    .toggle[hidden] { display: none; }
 
     #loadMore { margin: 18px auto 0; display: block; }
     #loadMore[hidden] { display: none; }
@@ -300,67 +395,85 @@
       .brand h1 { font-size: 16px; }
     }
     @media (max-width: 640px) {
-      .topbar { padding: 7px 12px; gap: 8px; }
+      .topbar { padding: 8px 14px; gap: 8px; }
       .brand { gap: 8px; }
-      .brand h1 { font-size: 15px; }
+      .brand .logo { font-size: 16px; }
       .stats { font-size: 11px; }
-      .topbar .btn { padding: 5px 8px; font-size: 12px; }
-      .controls { padding: 7px 12px; gap: 6px; }
-      .search-row {
-        display: flex;
-        gap: 8px;
-        flex: 1 1 100%;
-        align-items: center;
-      }
-      #search { flex: 1 1 auto; min-width: 0; padding: 7px 10px; font-size: 14px; }
-      .search-row .btn { flex: 0 0 auto; }
+      .topbar .btn { padding: 5px 9px; font-size: 12px; }
+      .hero { padding: 14px 14px 2px; }
+      .hero h1 { font-size: 21px; }
+      .hero-sub { font-size: 12px; margin-bottom: 8px; }
+      .hero-badge { font-size: 11px; padding: 4px 11px; }
+      .controls { padding: 10px 12px; gap: 8px; }
+      .search-row { gap: 8px; }
+      #search { padding: 8px 14px; font-size: 14px; }
+      .search-row .btn { padding: 8px 12px; font-size: 12px; }
+      .chip { padding: 5px 12px; font-size: 12px; }
+      .select-row { gap: 6px; }
       .controls select { flex: 1 1 calc(50% - 3px); min-width: 0; padding: 6px 8px; font-size: 12px; }
-      .controls .btn { padding: 6px 10px; font-size: 12px; }
-      #favFilter { flex: 1 1 auto; }
       main { padding: 0 12px 28px; }
       .list { gap: 8px; }
-      .card { padding: 10px 12px; }
+      .card { padding: 12px; }
       .card-head { gap: 8px; }
       .act { font-size: 15px; }
       .meta { gap: 6px; margin: 6px 0 8px; }
       .status { padding: 4px 0 8px; font-size: 12px; }
       .len { margin-left: 0; }
+      .card-actions { gap: 12px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <h1>Prompt Görüntüleyici</h1>
+      <span class="logo">Promptncy</span>
       <span id="stats" class="stats"></span>
     </div>
     <button id="themeToggle" class="btn" type="button" aria-label="Temayı değiştir">🌙 Koyu tema</button>
   </header>
+
+  <section class="hero">
+    <h1>Prompt Kütüphanesi</h1>
+    <p class="hero-sub">Tüm promptları tek yerde ara, filtrele ve kopyala.</p>
+    <span class="hero-badge"><strong id="heroCount">…</strong>&nbsp;Kullanılabilir Prompt</span>
+  </section>
 
   <section class="controls" aria-label="Filtreler">
     <div class="search-row">
       <input id="search" type="search" placeholder="Başlık, prompt veya katkıcı ara…" aria-label="Ara" autocomplete="off">
       <button id="clearBtn" class="btn clear" type="button">Temizle</button>
     </div>
-    <select id="forDevsFilter" aria-label="Geliştirici filtresi">
-      <option value="all">Geliştirici: tümü</option>
-      <option value="true">Geliştirici: evet</option>
-      <option value="false">Geliştirici: hayır</option>
-    </select>
-    <select id="typeFilter" aria-label="Tür filtresi">
-      <option value="all">Tür: tümü</option>
-      <option value="TEXT">TEXT</option>
-      <option value="STRUCTURED">STRUCTURED</option>
-      <option value="IMAGE">IMAGE</option>
-      <option value="SYSTEM">SYSTEM</option>
-      <option value="OPTIMIZER">OPTIMIZER</option>
-      <option value="SUNO">SUNO (Müzik)</option>
-      <option value="HAZIR">HAZIR (HazirPromptlar)</option>
-    </select>
-    <select id="subFilter" aria-label="Alt kategori filtresi" disabled>
-      <option value="all">Alt kategori: tümü</option>
-    </select>
-    <button id="favFilter" class="btn fav-filter" type="button" aria-pressed="false">★ Sadece Favoriler (<span id="favCount" class="fav-count">0</span>)</button>
+    <div class="chips" role="group" aria-label="Hızlı filtreler">
+      <button class="chip" type="button" data-chip="all">Tüm Promptlar</button>
+      <button id="favFilter" class="chip fav-filter" type="button" data-chip="fav" aria-pressed="false">★ Favoriler (<span id="favCount" class="fav-count">0</span>)</button>
+      <button class="chip" type="button" data-chip="SYSTEM">SYSTEM</button>
+      <button class="chip" type="button" data-chip="TEXT">TEXT</button>
+      <button class="chip" type="button" data-chip="IMAGE">IMAGE</button>
+      <button class="chip" type="button" data-chip="STRUCTURED">STRUCTURED</button>
+      <button class="chip" type="button" data-chip="HAZIR">HAZIR</button>
+      <button class="chip" type="button" data-chip="SUNO">SUNO</button>
+      <button class="chip" type="button" data-chip="OPTIMIZER">OPTIMIZER</button>
+    </div>
+    <div class="select-row">
+      <select id="forDevsFilter" aria-label="Geliştirici filtresi">
+        <option value="all">Geliştirici: tümü</option>
+        <option value="true">Geliştirici: evet</option>
+        <option value="false">Geliştirici: hayır</option>
+      </select>
+      <select id="typeFilter" aria-label="Tür filtresi">
+        <option value="all">Tür: tümü</option>
+        <option value="TEXT">TEXT</option>
+        <option value="STRUCTURED">STRUCTURED</option>
+        <option value="IMAGE">IMAGE</option>
+        <option value="SYSTEM">SYSTEM</option>
+        <option value="OPTIMIZER">OPTIMIZER</option>
+        <option value="SUNO">SUNO (Müzik)</option>
+        <option value="HAZIR">HAZIR (HazirPromptlar)</option>
+      </select>
+      <select id="subFilter" aria-label="Alt kategori filtresi" disabled>
+        <option value="all">Alt kategori: tümü</option>
+      </select>
+    </div>
   </section>
 
   <main>
@@ -386,7 +499,6 @@
         <h2 class="act"></h2>
         <div class="card-tools">
           <button class="btn fav" type="button" aria-pressed="false" aria-label="Favorilere ekle">☆</button>
-          <button class="btn copy" type="button">Kopyala</button>
         </div>
       </div>
       <div class="meta">
@@ -401,6 +513,7 @@
       <p class="detail-line exclude"></p>
       <pre class="prompt collapsed"></pre>
       <div class="card-actions">
+        <button class="btn copy" type="button">Kopyala →</button>
         <button class="toggle" type="button" aria-expanded="false" hidden>Devamını göster</button>
       </div>
     </article>
@@ -439,6 +552,7 @@
         list: document.getElementById("list"),
         status: document.getElementById("status"),
         stats: document.getElementById("stats"),
+        heroCount: document.getElementById("heroCount"),
         loadMore: document.getElementById("loadMore"),
         theme: document.getElementById("themeToggle"),
         fallback: document.getElementById("fallback"),
@@ -709,7 +823,7 @@
             copyBtn.textContent = ok ? "Kopyalandı ✓" : "Kopyalanamadı";
             clearTimeout(copyBtn._timer);
             copyBtn._timer = setTimeout(function () {
-              copyBtn.textContent = "Kopyala";
+              copyBtn.textContent = "Kopyala →";
             }, 1500);
           });
         });
@@ -718,9 +832,10 @@
       }
 
       function updateStats() {
-        els.stats.textContent =
-          state.filtered.length.toLocaleString("tr-TR") + " / " +
-          state.all.length.toLocaleString("tr-TR") + " prompt";
+        var filteredText = state.filtered.length.toLocaleString("tr-TR");
+        var allText = state.all.length.toLocaleString("tr-TR");
+        els.stats.textContent = filteredText + " / " + allText + " prompt";
+        if (els.heroCount) els.heroCount.textContent = filteredText + " / " + allText;
       }
 
       function setStatus(text, isError) {
@@ -760,8 +875,26 @@
         els.clear.setAttribute("aria-disabled", String(idle));
       }
 
+      function updateChips() {
+        var chips = document.querySelectorAll(".chip");
+        for (var i = 0; i < chips.length; i++) {
+          var chip = chips[i];
+          var value = chip.getAttribute("data-chip");
+          var active;
+          if (value === "fav") {
+            active = state.onlyFavs;
+          } else if (value === "all") {
+            active = state.type === "all" && !state.onlyFavs;
+          } else {
+            active = state.type === value;
+          }
+          chip.classList.toggle("active", active);
+        }
+      }
+
       function applyFilters() {
         updateClearState();
+        updateChips();
         var q = state.query.trim().toLowerCase();
         var devFilter = state.forDevs;
         var typeFilter = state.type;
@@ -1023,7 +1156,6 @@
 
       function syncFavFilter() {
         els.favFilter.setAttribute("aria-pressed", String(state.onlyFavs));
-        els.favFilter.classList.toggle("active", state.onlyFavs);
       }
 
       els.favFilter.addEventListener("click", function () {
@@ -1031,6 +1163,25 @@
         syncFavFilter();
         applyFilters();
       });
+
+      var chipButtons = document.querySelectorAll(".chip");
+      for (var ci = 0; ci < chipButtons.length; ci++) {
+        chipButtons[ci].addEventListener("click", function () {
+          var value = this.getAttribute("data-chip");
+          if (value === "fav") {
+            state.onlyFavs = !state.onlyFavs;
+            syncFavFilter();
+            applyFilters();
+            return;
+          }
+          state.onlyFavs = false;
+          syncFavFilter();
+          state.type = value === "all" ? "all" : value;
+          els.type.value = state.type;
+          populateSubcategories(state.type);
+          applyFilters();
+        });
+      }
 
       els.clear.addEventListener("click", function () {
         els.search.value = "";
