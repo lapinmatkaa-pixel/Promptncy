@@ -1,0 +1,191 @@
+[
+  {
+    "id": "om_0001",
+    "act": "Data Explainer",
+    "prompt": "Make a 45-second animated explainer about why the sky is blue. Use data visualization and animated text — no images needed, just charts, stat cards, and typography.",
+    "description": "Research-grounded script, Piper narration, Remotion-animated scenes with text cards, stat reveals, and callout boxes. Subtitles included. Estimated time: 5-10 minutes | Cost: $0",
+    "category": "Zero-Key",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0002",
+    "act": "Quick Fact Video",
+    "prompt": "Create a 60-second data-driven video about coffee consumption around the world. Include bar charts comparing countries and a pie chart of coffee types.",
+    "description": "Animated data visualization with charts, comparison cards, and narrated facts. All data sourced from the research stage. Estimated time: 8-12 minutes | Cost: $0",
+    "category": "Zero-Key",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0003",
+    "act": "History Explainer",
+    "prompt": "Make a short explainer about how the internet works, with narration and animated captions. Keep it under 60 seconds.",
+    "description": "Structured explainer with section titles, text cards, stat reveals, and TikTok-style word-by-word captions synced to narration. Estimated time: 8-12 minutes | Cost: $0",
+    "category": "Zero-Key",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0004",
+    "act": "Developer Education",
+    "prompt": "Create a 90-second animated explainer about how Git rebase works. Use animated diagrams and comparison cards to show rebase vs merge. Target audience: junior developers.",
+    "description": "Technical explainer with comparison cards (rebase vs merge), callout tips, step-by-step animated text, and developer-friendly narration. Estimated time: 10-15 minutes | Cost: $0",
+    "category": "Zero-Key",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0005",
+    "act": "Science Explainer",
+    "prompt": "Create an animated explainer about how CRISPR gene editing works, with AI-generated visuals of DNA and cell diagrams. Make it 90 seconds, educational but exciting.",
+    "description": "Research-backed script, FLUX-generated images with Ken Burns animation, spring-animated transitions, narration, subtitles, and music. Estimated time: 15-20 minutes | Cost: ~$0.80",
+    "category": "One-Key",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0006",
+    "act": "Product Teaser",
+    "prompt": "Make a product launch teaser for a fictional smart water bottle called AquaPulse. 45 seconds, modern and minimal, with AI-generated product shots.",
+    "description": "Cinematic product teaser with FLUX-generated visuals, stat reveals (hydration data), comparison cards, and a punchy closing. Estimated time: 12-18 minutes | Cost: ~$0.60",
+    "category": "One-Key",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0007",
+    "act": "Marketing Explainer",
+    "prompt": "Build a 90-second explainer about the psychology of color in marketing. Use AI-generated images showing color associations and include data about color impact on purchasing decisions.",
+    "description": "Research-grounded explainer with AI-generated color psychology illustrations, bar charts, pie charts, and narrated insights. Estimated time: 15-20 minutes | Cost: ~$1.00",
+    "category": "One-Key",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0008",
+    "act": "Ghibli Fantasy World",
+    "prompt": "Create a 30-second Ghibli-style animated video of a magical floating library in the clouds at golden hour. Books drift between shelves, warm light streams through stained glass windows, and a small cat naps on a reading desk.",
+    "description": "6 anime scenes with 12 FLUX-generated images, camera motion (zoom, pan, Ken Burns, drift), sparkle and light-ray particles, cinematic vignette, hero title overlay, and auto-sourced ambient music with energy-optimized offset. Estimated time: 10-15 minutes | Cost: ~$0.15",
+    "category": "Animation",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0009",
+    "act": "Underwater Exploration",
+    "prompt": "Make a 30-second anime-style animation of an underwater temple with bioluminescent coral, ancient ruins covered in sea moss, luminous jellyfish drifting past stone pillars, and shafts of sunlight piercing the deep blue.",
+    "description": "Deep ocean atmosphere with mist and sparkle particles, pan and drift camera motion, blue-green lighting overlays, section title overlays, and oceanic ambient soundtrack. Estimated time: 10-15 minutes | Cost: ~$0.15",
+    "category": "Animation",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0010",
+    "act": "Seasonal Journey",
+    "prompt": "Create a 30-second Ghibli-style animated video showing the four seasons in a Japanese countryside village — cherry blossoms in spring, fireflies in summer, red maple leaves in autumn, and snow-covered thatched roofs in winter.",
+    "description": "6 scenes transitioning through seasons with petal, firefly, sparkle, and mist particles matching each season. Warm-to-cool lighting transitions and ambient seasonal soundtrack. Estimated time: 10-15 minutes | Cost: ~$0.15",
+    "category": "Animation",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0011",
+    "act": "Steampunk Cityscape",
+    "prompt": "Make a 30-second anime-style animation of a steampunk city at dusk — airships floating between brass towers, steam rising from street vents, clockwork birds perching on copper lampposts, and a lone inventor walking home through cobblestone streets.",
+    "description": "Industrial-fantasy atmosphere with mist and sparkle particles, parallax and zoom camera motion, warm amber lighting overlays, and steampunk-ambient soundtrack. Estimated time: 10-15 minutes | Cost: ~$0.15",
+    "category": "Animation",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0012",
+    "act": "Kinetic Product Launch",
+    "prompt": "Make a 20-second product launch video for a new AI coding assistant called 'Cortex'. Big kinetic typography, three feature callouts, a bold accent color, and a final CTA card. Use the HyperFrames runtime.",
+    "description": "HTML/GSAP composition with SplitText-style word reveals, staggered feature callouts, accent-driven color accents from a custom playbook, and `hyperframes lint`/`validate` gates passed before render. Estimated time: 3-5 minutes | Cost: $0",
+    "category": "HyperFrames",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0013",
+    "act": "Website → Video Teaser",
+    "prompt": "Here's my landing page URL: https://example.com. Make me a 15-second social ad for Instagram. Use HyperFrames and pick up the site's real colors and typography.",
+    "description": "`website-to-hyperframes` workflow — capture the site, extract colors/typography into a `DESIGN.md`, storyboard 3-4 beats, generate narration, build compositions with GSAP timelines, lint + validate + render. Estimated time: 8-12 minutes | Cost: $0 (or ~$0.05 with premium TTS)",
+    "category": "HyperFrames",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0014",
+    "act": "Launch Reel with Registry Blocks",
+    "prompt": "Create a 25-second launch reel for a developer tools startup. Include a data chart block (showing user growth from HyperFrames registry), kinetic title cards, and a shader transition between scenes.",
+    "description": "`hyperframes add data-chart` + `hyperframes add shader-transition` installed as sub-compositions, wired into index.html, animated with GSAP timelines. Registry blocks are HyperFrames-only; Remotion can't install them. Estimated time: 5-10 minutes | Cost: $0",
+    "category": "HyperFrames",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0015",
+    "act": "Cinematic Trailer",
+    "prompt": "Create a cinematic 30-second trailer for a sci-fi concept: humanity receives a warning from 1000 years in the future. Use motion video clips, a cinematic soundtrack, and dramatic title cards.",
+    "description": "Veo/Kling-generated motion clips, cinematic title cards with signal texture effects, Hans Zimmer-style soundtrack, and dramatic pacing. Estimated time: 25-40 minutes | Cost: ~$2.50",
+    "category": "Full Setup",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0016",
+    "act": "Animated Explainer (Premium)",
+    "prompt": "Make a 90-second animated explainer about quantum computing for middle school students. Use a fun narrator voice, custom soundtrack, and AI-generated visuals of qubits and quantum gates.",
+    "description": "Full production: ElevenLabs narration, FLUX visuals, Suno soundtrack, Remotion composition with animated charts and text overlays. Estimated time: 20-30 minutes | Cost: ~$2.00",
+    "category": "Full Setup",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0017",
+    "act": "Avatar Spokesperson",
+    "prompt": "Create a 60-second avatar spokesperson video announcing a company rebrand. Professional tone, clean background, with animated text overlays showing the new brand values.",
+    "description": "HeyGen avatar video with TTS narration, overlaid section titles, stat reveals, and branded text cards. Estimated time: 15-25 minutes | Cost: ~$1.50",
+    "category": "Full Setup",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0018",
+    "act": "For Teachers",
+    "prompt": "Create a 3-minute animated explainer about photosynthesis for 8th graders. Make it fun and visual — use diagrams, charts showing energy conversion, and a friendly narrator voice.",
+    "description": "Estimated time: 3 minutes",
+    "category": "For Specific Audiences",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0019",
+    "act": "For Developer Advocates",
+    "prompt": "Make a 60-second product demo video for our new REST API. Show the request/response flow with animated diagrams, include latency benchmarks as bar charts, and end with a quick start code snippet.",
+    "description": "Estimated time: 60 seconds",
+    "category": "For Specific Audiences",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0020",
+    "act": "For Indie Hackers",
+    "prompt": "Create a 30-second Product Hunt launch video for my SaaS tool that helps teams track OKRs. Show 3 key features with animated stat cards and comparison views. Upbeat, modern.",
+    "description": "Estimated time: 30 seconds",
+    "category": "For Specific Audiences",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  },
+  {
+    "id": "om_0021",
+    "act": "For Content Creators",
+    "prompt": "Take my recent blog post about AI trends in 2026 and turn it into a 90-second video. Research current data to ground it, use animated charts for the statistics, and add a conversational narrator.",
+    "description": "Estimated time: 90 seconds",
+    "category": "For Specific Audiences",
+    "type": "IMAGE",
+    "contributor": "OpenMontage"
+  }
+]

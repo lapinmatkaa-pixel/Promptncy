@@ -892,7 +892,10 @@
         var lobePromise = fetchJson("./lobe_agents.json").catch(function () {
           return [];
         });
-        Promise.all([basePromise, rulesPromise, archivePromise, hazirPromise, systemPromise, pmPromise, ppPromise, hubPromise, gzPromise, lobePromise])
+        var omPromise = fetchJson("./openmontage_prompts.json").catch(function () {
+          return [];
+        });
+        Promise.all([basePromise, rulesPromise, archivePromise, hazirPromise, systemPromise, pmPromise, ppPromise, hubPromise, gzPromise, lobePromise, omPromise])
           .then(function (results) {
             var base = results[0];
             var rules = Array.isArray(results[1]) ? results[1] : [];
@@ -904,7 +907,8 @@
             var hub = Array.isArray(results[7]) ? results[7] : [];
             var gz = Array.isArray(results[8]) ? results[8] : [];
             var lobe = Array.isArray(results[9]) ? results[9] : [];
-            var merged = rules.concat(Array.isArray(base) ? base : []).concat(music).concat(hazir).concat(system).concat(pm).concat(pp).concat(hub).concat(gz).concat(lobe);
+            var om = Array.isArray(results[10]) ? results[10] : [];
+            var merged = rules.concat(Array.isArray(base) ? base : []).concat(music).concat(hazir).concat(system).concat(pm).concat(pp).concat(hub).concat(gz).concat(lobe).concat(om);
             loadData(merged, "fetch");
           })
           .catch(function (err) {
